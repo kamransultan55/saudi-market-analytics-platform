@@ -1,0 +1,6 @@
+*.xlsx
+*.csv
+!manifest.json
+data/
+private/
+.DS_Store

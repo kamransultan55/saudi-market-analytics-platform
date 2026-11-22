@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<title>Saudi Market Financial Analytics Platform</title>
+<meta name="description" content="Independent, bilingual financial analysis of Saudi-listed companies, built only from public Saudi Exchange (Tadawul) disclosures: results, balance sheet, cash flow, dividends, price analytics, forecasts and an investor view.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%236366F1'/%3E%3Cstop offset='1' stop-color='%238B5CF6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='40' height='40' rx='10' fill='url(%23g)'/%3E%3Crect x='8.6' y='21' width='5.8' height='10.5' rx='1.5' fill='%23fff' opacity='.7'/%3E%3Crect x='17.1' y='14.5' width='5.8' height='17' rx='1.5' fill='%23fff' opacity='.86'/%3E%3Crect x='25.6' y='7.5' width='5.8' height='24' rx='1.5' fill='%23fff'/%3E%3C/svg%3E">
+<style>
+/* sections follow the theme; the hero is always the dark "enterprise platform" scene */
+:root{--bg:#FFFFFF;--alt:#FFFFFF;--panel:#fff;--ink:#0E1633;--muted:#4F5D80;--line:#DEE3F0;--accent:#4F5FE0;--deep:#4F46E5;--on-deep:#fff;--gold:#4F5FE0;--pos:#12905A;--neg:#D2384C;--shadow:0 1px 2px rgba(14,22,51,.05),0 10px 28px rgba(14,22,51,.08);--soft:#EEF1FB}
+:root[data-theme=dark]{--bg:#070B1E;--alt:#070B1E;--panel:#0E1633;--ink:#EEF2FF;--muted:#9FADD6;--line:#1E2A55;--accent:#8EA2FF;--deep:#6366F1;--on-deep:#fff;--gold:#6F7FE8;--pos:#34D399;--neg:#FF7A8C;--shadow:0 10px 30px rgba(2,5,20,.45);--soft:#111A3D}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+html[dir=rtl] body{font-family:"Tajawal","Segoe UI",system-ui,sans-serif}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+/* ============================================================== hero: a Riyadh skyline at dusk, the live portal on the "screen" */
+.hero{position:relative;overflow:hidden;color:#EEF2FF;background:#070B1E}
+.hero::before{content:none}
+.hero .wrap{position:relative;z-index:2}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:16px}
+.mark{display:flex;align-items:center;gap:12px;font-weight:800;color:#fff}
+.mark .logo9{flex:none;filter:drop-shadow(0 6px 16px rgba(99,102,241,.35))}
+.wm b{display:block;font-size:15px;letter-spacing:2.4px;font-weight:800;text-transform:uppercase;line-height:1.15}
+.wm small{display:block;font-size:10px;letter-spacing:1.7px;text-transform:uppercase;font-weight:700;color:#9FB0E8;line-height:1.3}
+.tools{display:flex;gap:8px}
+.btn{background:rgba(255,255,255,.07);color:#fff;border:1px solid rgba(255,255,255,.28);border-radius:10px;padding:7px 14px;cursor:pointer;font:inherit;font-size:13px;font-weight:700}
+.btn:hover{border-color:#9AA8FF}
+.heroGrid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:30px;align-items:center;padding:28px 0 22px}
+.kick{display:flex;align-items:center;gap:12px;font-size:11.5px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#9AA8FF;margin-bottom:14px}
+.kick i{width:34px;height:2px;background:linear-gradient(90deg,#6366F1,#818CF8);flex:none}
+h1{margin:0 0 14px;font-size:clamp(28px,3.5vw,44px);line-height:1.1;font-weight:800;letter-spacing:-.5px;color:#fff;max-width:620px}
+h1 em{font-style:normal;color:#fff}
+.lead{margin:0 0 10px;padding-inline-start:14px;border-inline-start:3px solid #6366F1;font-size:16px;font-weight:700;color:#fff;max-width:520px;line-height:1.45}
+.sub2{margin:0 0 20px;max-width:520px;color:#9FB0E8;font-size:14.5px;line-height:1.55}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.cta a{display:inline-block;text-decoration:none;font-weight:800;font-size:14.5px;padding:11px 22px;border-radius:11px}
+.cta .p{background:#6366F1;color:#fff;box-shadow:none}
+.cta .p:hover{background:#7B7EF7}
+.cta .s{border:1.5px solid rgba(255,255,255,.45);color:#fff;display:none}
+body.own .cta .s{display:inline-block}
+/* flow: public sources -> analytics engine -> live dashboard */
+.flow{display:grid;grid-template-columns:128px 128px minmax(0,1fr);height:300px;align-items:stretch}
+.srcs{display:grid;grid-template-rows:repeat(4,1fr)}
+.src{margin:7px 0;display:flex;align-items:center;gap:10px;padding:0 12px;background:linear-gradient(160deg,#141E48,#0C1331);border:1px solid #27356F;border-radius:12px;color:#EAF0FF;font-weight:700;font-size:13px;box-shadow:0 8px 20px rgba(0,0,0,.4)}
+.src svg{width:20px;height:20px;flex:none;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.mid{position:relative}
+.mid svg.lines{position:absolute;inset:0;width:100%;height:100%;display:block}
+html[dir=rtl] .mid svg.lines{transform:scaleX(-1)}
+.lines path{fill:none;stroke:#4C63D6;stroke-width:1.5;stroke-dasharray:4 5;animation:flowd 1.2s linear infinite}
+@keyframes flowd{to{stroke-dashoffset:-18}}
+.eng{position:absolute;left:50%;top:50%;width:62px;height:62px;margin:-31px 0 0 -31px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#1B1546,#0B0E2A);border:1.5px solid #7352E0;box-shadow:0 0 0 6px rgba(115,82,224,.14),0 0 34px rgba(150,100,255,.55)}
+.eng::before{content:"";position:absolute;inset:-13px;border-radius:50%;border:1px dashed rgba(165,135,255,.5);animation:spin 20s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.eng svg{width:26px;height:26px;fill:#E5EAFF;position:relative}
+.engl{position:absolute;left:0;right:0;top:calc(50% + 44px);text-align:center;font-size:11px;font-weight:700;color:#C8D2FF}
+.shot{height:300px;display:flex;flex-direction:column;background:#0A1030;border:1px solid #34448C;border-radius:12px;overflow:hidden;box-shadow:0 0 0 1px rgba(99,102,241,.25),0 24px 60px rgba(0,0,0,.55)}
+.shot .chrome{flex:none;display:flex;align-items:center;gap:6px;padding:8px 12px;background:#101840;border-bottom:1px solid #27356F}
+.shot .chrome i{width:8px;height:8px;border-radius:50%;background:#33437F}
+.shot .chrome span{margin-inline-start:10px;font-size:11px;color:#9FB0E8;background:#0A1030;border:1px solid #27356F;border-radius:6px;padding:2px 12px;direction:ltr}
+.shot .frame{position:relative;flex:1;overflow:hidden;background:#0A1030}
+.shot iframe{position:absolute;left:0;top:0;width:1280px;height:960px;border:0;transform-origin:0 0;pointer-events:none}
+.shot.ph{align-items:center;justify-content:center;text-align:center;color:#9FB0E8;font-size:13px;padding:20px}
+.tiles3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding:8px 0 30px}
+.t3{background:linear-gradient(160deg,#101840,#0B1131);border:1px solid #232F63;border-radius:14px;padding:14px 16px}
+.t3 svg{width:18px;height:18px;stroke:#9AA8FF;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;display:block;margin-bottom:8px}
+.t3 b{display:block;font-size:14px;color:#fff;margin-bottom:4px}.t3 p{margin:0;font-size:12.5px;color:#9FB0E8;line-height:1.5}
+@media(prefers-reduced-motion:reduce){.lines path,.eng::before{animation:none!important}.lines animateMotion{display:none}}
+/* ============================================================== ticker */
+.tape{background:#070B1E;border-bottom:1px solid #1E2A55;color:#DCE8FB;overflow:hidden;white-space:nowrap;position:relative}
+.tape[hidden]{display:none}
+.tape .in{display:inline-flex;gap:38px;padding:7px 0;width:max-content;animation:mq 42s linear infinite}
+html[dir=rtl] .tape .in{animation-direction:reverse}
+.tape:hover .in{animation-play-state:paused}
+@keyframes mq{to{transform:translateX(-50%)}}
+.ti{display:inline-flex;align-items:center;gap:8px;font-size:12px;color:#DCE8FB;text-decoration:none}
+.ti b{font-weight:800;color:#fff;letter-spacing:.4px}.ti .pr{font-variant-numeric:tabular-nums;font-weight:700;color:#fff}
+.ti .u{color:#7BE3B0}.ti .d{color:#FF9DAB}.ti:hover b{text-decoration:underline}
+@media(prefers-reduced-motion:reduce){.flow .ln2{animation:none!important}.vis .bars rect,.vis .ln,.fl,.tape .in{animation:none!important}.vis .ln{stroke-dashoffset:0}.shot{transition:none}}
+/* ============================================================== analyse card (owner) */
+main{padding:0}
+.owner{display:none;background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--amber);border-radius:14px;box-shadow:var(--shadow);padding:14px 20px;margin:18px 0 0;position:relative;z-index:5}
+body.own .owner{display:block}
+.owner h2{margin:0;font-size:17px}.owner p{margin:0;color:var(--muted);font-size:13px}.oh{display:flex;gap:10px 24px;align-items:center;justify-content:space-between;flex-wrap:wrap}.ot{flex:1 1 280px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.row input{font:inherit;font-size:16px;padding:9px 14px;border:1px solid var(--line);border-radius:11px;background:var(--alt);color:var(--ink);width:180px;direction:ltr;letter-spacing:.5px}
+.row input:focus{outline:2px solid var(--accent);outline-offset:1px}
+.go{box-shadow:none;background:var(--deep);color:var(--on-deep);border:0;border-radius:11px;padding:10px 22px;font:inherit;font-weight:800;cursor:pointer}
+.go:disabled{opacity:.5;cursor:default}.go:not(:disabled):hover{filter:brightness(1.1)}.go.sec{background:transparent;color:var(--accent);border:1px solid var(--line)}
+.prog{margin-top:18px;border:1px solid var(--line);border-radius:14px;background:var(--soft);padding:18px 20px}
+.prog[hidden]{display:none}
+.pt{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.pt b{font-size:18px}.pt .st{color:var(--muted);font-size:13.5px;flex:1;min-width:160px}.pt .pc{font-size:30px;font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums}
+.pt em{font-style:normal;color:var(--muted);font-size:12.5px;font-variant-numeric:tabular-nums}
+.pbar{height:10px;border-radius:6px;background:var(--line);margin:10px 0 14px;overflow:hidden}
+.pbar i{display:block;height:100%;width:0;border-radius:6px;background:linear-gradient(90deg,#6366F1,#8B5CF6);transition:width .8s ease;background-size:200% 100%}
+.pbar.run i{animation:slide 2.2s linear infinite;background-image:linear-gradient(90deg,#6366F1,#8B5CF6,#6366F1)}
+@keyframes slide{to{background-position:-200% 0}}
+.ps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+.ps li{display:flex;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:9px 12px;font-size:13px;color:var(--muted)}
+.ps li .ic{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:800;border:2px solid var(--line);flex:none}
+.ps li.done{color:var(--ink)}.ps li.done .ic{background:var(--pos);border-color:var(--pos);color:#fff}
+.ps li.active{color:var(--ink);border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 18%,transparent)}
+.ps li.active .ic{border-color:var(--accent);border-top-color:transparent;animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.ps li .pp{margin-inline-start:auto;font-variant-numeric:tabular-nums;font-weight:800;color:var(--accent)}
+.pdetail{margin-top:12px;font-size:13.5px;min-height:20px}
+.pwarn{margin-top:8px;font-size:13px;color:#9A6A00;background:#FFF4DA;border:1px solid #F0D79A;border-radius:8px;padding:8px 12px}.pwarn:empty{display:none}
+:root[data-theme=dark] .pwarn{background:#3B2F17;color:#FFD58A;border-color:#6B5320}
+.pres{margin-top:12px;font-weight:700}.pres.ok{color:var(--pos)}.pres.er{color:var(--neg)}.pres a{color:var(--accent)}
+.cupd{margin-top:10px;padding:10px 14px;border-radius:12px;background:#3B2A12;border:1px solid #7A5A22;color:#FFD9A0;font-size:13px}.cupd a{color:#fff;font-weight:800;background:#E8590C;padding:3px 12px;border-radius:8px;text-decoration:none;margin:0 4px}
+:root:not([data-theme=dark]) .cupd{background:#FFF1DC;border-color:#F0C98A;color:#7A4A00}
+details{margin-top:8px;font-size:12.5px;color:var(--muted)}details summary{cursor:pointer;font-weight:700;color:var(--ink)}details a{color:var(--accent);font-weight:700}
+/* ============================================================== sections (stc-style: whitespace, plain bold headings) */
+section.s{padding:30px 0}
+section.s.alt{background:transparent}
+.center{text-align:center}
+h2.big{margin:0 0 6px;font-size:clamp(19px,2vw,24px);line-height:1.2;font-weight:800;letter-spacing:-.2px}
+.sublede{max-width:720px;margin:0 auto 18px;color:var(--muted);font-size:14px}
+.blocks{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;text-align:start}
+.blk,.steps div{background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:14px;box-shadow:var(--shadow);padding:14px 16px}
+.blk .hd{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.blk .ch{width:30px;height:30px;flex:none;display:grid;place-items:center;border-radius:14px;background:linear-gradient(135deg,#6366F1,#8B5CF6);color:#fff}
+.blk .ch svg{width:16px;height:16px}
+.blk h3{margin:0;font-size:15px;line-height:1.2;font-weight:800;padding:0;border:0;display:block;min-width:0}
+.blk p{margin:0;color:var(--muted);font-size:13px;line-height:1.5}
+.sec h3.lab{font-size:12px;letter-spacing:1.3px;text-transform:uppercase;color:var(--muted);margin:0 0 18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(285px,1fr));gap:20px}
+.card{--bc:var(--cl);background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--bc);border-radius:14px;box-shadow:var(--shadow);padding:18px 20px;text-decoration:none;color:inherit;display:flex;flex-direction:column;transition:transform .15s,box-shadow .15s}
+:root[data-theme=dark] .card{--bc:var(--cd)}
+.card:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(14,27,51,.16),0 0 0 1px var(--bc)}
+.card .lg{border-color:color-mix(in srgb,var(--bc) 40%,#E3E8F0)}
+.top{display:flex;align-items:center;gap:12px;margin-bottom:12px;min-height:56px}
+.top>div:last-child{min-width:0;flex:1}
+.lg{width:78px;height:46px;border-radius:9px;background:#fff;border:1px solid #E3E8F0;display:grid;place-items:center;flex:none;overflow:hidden}
+.lg img{max-width:68px;max-height:36px;object-fit:contain}.lg svg{width:70px;height:auto}
+.nm{font-weight:800;font-size:16px;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.5em}
+.sub{color:var(--muted);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.px{display:flex;align-items:baseline;gap:8px;margin:2px 0 12px}.px b{font-size:25px;font-variant-numeric:tabular-nums}.px small{color:var(--muted)}
+.chg{font-weight:800;font-size:12.5px;padding:2px 9px;border-radius:999px}.u{background:#E0F4EA;color:var(--pos)}.d{background:#FCE4E8;color:var(--neg)}
+:root[data-theme=dark] .u{background:#0E3A2C}:root[data-theme=dark] .d{background:#431F28}
+.tape .u,.tape .d{background:none!important;padding:0}
+.kv{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;border-top:1px solid var(--line);padding-top:11px;font-size:12.5px;color:var(--muted);margin-top:auto}
+.kv b{display:block;color:var(--ink);font-size:14px;font-variant-numeric:tabular-nums}
+.pos{color:var(--pos)}.neg{color:var(--neg)}
+.empty{background:var(--panel);border:1px dashed var(--line);border-radius:14px;padding:34px 22px;text-align:center;color:var(--muted)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;text-align:start}
+.num{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,#6366F1,#8B5CF6);color:#fff;font-size:12.5px;font-weight:800;margin-inline-end:8px;vertical-align:middle}
+.steps b{display:inline;font-size:15px}.steps div>span:last-child{display:block;margin-top:6px;color:var(--muted);font-size:13px;line-height:1.5}
+/* partners */
+.pbox{background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:14px;box-shadow:var(--shadow);padding:14px 22px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:22px}
+.pi{display:flex;align-items:center;gap:16px}
+.pi .t{font-size:11.5px;letter-spacing:1.2px;text-transform:uppercase;color:var(--muted);font-weight:800;line-height:1.4}
+.plate{background:#fff;border:1px solid #E3E8F0;border-radius:12px;padding:6px 14px;height:50px;display:grid;place-items:center;min-width:128px}
+.plate img{max-height:34px;max-width:150px;object-fit:contain;display:block}
+.plate.txt{font-weight:800;color:#0B2A5B;font-size:14px}
+.sep{width:1px;height:36px;background:var(--line)}
+.pnote{grid-column:1/-1;font-size:11.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:11px;margin-top:-2px}
+footer{background:transparent;border-top:1px solid var(--line);color:var(--muted);padding:18px 0 22px;font-size:12px}
+footer b{color:var(--ink)}
+
+/* ===== public: request a company (hidden for the owner, who uses Analyse; hidden when no endpoint is configured) ===== */
+.cta .r{display:none;border:1.5px solid rgba(255,255,255,.45);color:#fff}
+body.own #request,body.own .cta .r{display:none!important}
+.reqbox{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:26px;align-items:center;background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:14px;padding:22px 24px;box-shadow:var(--shadow)}
+.reqbox h2{margin:0 0 6px;font-size:20px}.reqbox p{margin:0;color:var(--muted);font-size:14px}
+.reqbox form{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.reqbox label{display:block;font-size:12px;color:var(--muted);margin-bottom:4px;font-weight:600}
+.reqbox input{width:100%;font:inherit;font-size:15px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.reqbox input:focus{outline:2px solid var(--accent);outline-offset:1px}
+.reqbox .full{grid-column:1/-1}.reqbox .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.reqbox .go{justify-self:start}
+.rmsg{font-size:13.5px;min-height:20px}.rmsg.ok{color:var(--pos)}.rmsg.er{color:var(--neg)}
+@media(max-width:820px){.reqbox{grid-template-columns:1fr}.reqbox form{grid-template-columns:1fr}}
+
+/* ===== admin: phone / tablet preview of this page ===== */
+.btn.ib{width:38px;padding:0;display:inline-grid;place-items:center}
+#mpBtn{display:none}body.own #mpBtn{display:inline-grid}html.in-frame #mpBtn{display:none!important}
+@media(max-width:760px){#mpBtn{display:none!important}}
+.mpmdl{position:fixed;inset:0;z-index:9500;background:rgba(3,6,20,.88);display:none;flex-direction:column}.mpmdl.on{display:flex}
+.mpbar{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;padding:12px 20px;color:#fff}.mpbar b{font-size:16px;margin-inline-end:6px}
+.mpdev{display:flex;flex-wrap:wrap;gap:8px}
+.mpbar .cb{border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.06);color:#fff;border-radius:999px;padding:6px 14px;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer}
+.mpbar .cb small{opacity:.7;font-weight:600;margin-inline-start:4px}.mpbar .cb.on{background:#6366F1;border-color:#6366F1}
+.mpbar .cx{margin-inline-start:auto;border:0;background:none;color:#fff;font-size:22px;cursor:pointer}
+.mpstage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;overflow:auto}
+.mpwrap{position:relative;flex:0 0 auto}
+.mpphone{position:absolute;left:0;top:0;transform-origin:0 0;border:14px solid #0b1020;border-radius:42px;background:#000;box-shadow:0 0 0 2px #3a4468,0 30px 80px rgba(0,0,0,.6);overflow:hidden;box-sizing:content-box}
+.mpphone iframe{display:block;width:100%;height:100%;border:0;background:#070B1E}
+.mpnotch{position:absolute;top:6px;left:50%;transform:translateX(-50%);width:110px;height:22px;border-radius:14px;background:#0b1020;z-index:2;pointer-events:none}
+.mpfoot{padding:8px 20px 14px;color:#cfd8ee;font-size:12px;text-align:center}
+@media(max-width:980px){.heroGrid{grid-template-columns:1fr;padding:24px 0 30px}.vis{display:none}.blocks,.steps{grid-template-columns:1fr 1fr}.pbox{grid-template-columns:1fr}.sep{display:none}}
+@media(max-width:820px){.tiles3{grid-template-columns:1fr}}
+@media(max-width:640px){.wrap{padding:0 18px}.lede{font-size:16.5px}.blocks,.steps{grid-template-columns:1fr}section.s{padding:56px 0}.row input{width:100%}.go{width:100%}.cta a{flex:1;text-align:center}}
+</style></head>
+<body>
+<div class="tape" id="tape" hidden><div class="in" id="tapein"></div></div>
+<header class="hero">
+  <div class="wrap">
+    <div class="bar"><div class="mark"><svg class="logo9" width="42" height="42" viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="lgL" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6366F1"/><stop offset="1" stop-color="#8B5CF6"/></linearGradient></defs><rect width="40" height="40" rx="10" fill="url(#lgL)"/><rect x="8.6" y="21" width="5.8" height="10.5" rx="1.5" fill="#fff" opacity=".68"/><rect x="17.1" y="14.5" width="5.8" height="17" rx="1.5" fill="#fff" opacity=".86"/><rect x="25.6" y="7.5" width="5.8" height="24" rx="1.5" fill="#fff"/></svg><span class="wm"><b data-i="brand1">Saudi Market</b><small data-i="brand2">Financial Analytics Platform</small></span></div>
+      <div class="tools"><button class="btn" id="lang">عربي</button><button class="btn" id="theme" aria-label="Theme">◐</button></div></div>
+    <div class="heroGrid">
+      <div>
+        <div class="kick"><i></i><span data-i="eye">Saudi stock market analysis, made simple</span></div>
+        <h1><span data-i="h1a">Understand any</span> <em data-i="h1b">Saudi listed company</em> <span data-i="h1c">in minutes.</span></h1>
+        <p class="lead" data-i="lead">Everything a listed company publishes, in one clear view.</p>
+        <p class="sub2" data-i="lede">We collect the public information of Saudi-listed companies and turn it into clear charts, plain-English insights and simple forecasts.</p>
+        <div class="cta"><a class="p" href="#companies" data-i="cta2">Explore analysed companies</a><a class="r" href="#request" data-i="rqb">Request a company</a></div>
+      </div>
+      <div class="vis"><div class="flow">
+        <div class="srcs"><div class="src"><svg viewBox="0 0 24 24" stroke="#6FA8FF"><path d="M7 3h8l4 4v14H7z"/><path d="M15 3v4h4M10 12h6M10 16h6"/></svg><span data-i="sl1">Results</span></div><div class="src"><svg viewBox="0 0 24 24" stroke="#B08CFA"><circle cx="12" cy="12" r="8"/><path d="M12 8v8M9.5 10.5h4a1.5 1.5 0 010 3h-3"/></svg><span data-i="sl2">Dividends</span></div><div class="src"><svg viewBox="0 0 24 24" stroke="#35D0E5"><path d="M4 18l5-6 4 3 7-9"/><path d="M4 21h17"/></svg><span data-i="sl3">Share prices</span></div><div class="src"><svg viewBox="0 0 24 24" stroke="#9AA8FF"><path d="M5 21V8l7-4 7 4v13M9 21v-6h6v6M9 11h.01M15 11h.01"/></svg><span data-i="sl4">Company profile</span></div></div>
+        <div class="mid"><svg class="lines" viewBox="0 0 128 300" aria-hidden="true"><path d="M0 37.5 C 46 37.5, 40 150, 64 150"/><path d="M0 112.5 C 46 112.5, 40 150, 64 150"/><path d="M0 187.5 C 46 187.5, 40 150, 64 150"/><path d="M0 262.5 C 46 262.5, 40 150, 64 150"/><path d="M64 150 L128 150"/><circle r="3.2" fill="#6FA8FF"><animateMotion dur="3.0s" begin="0.0s" repeatCount="indefinite" path="M0 37.5 C 46 37.5, 40 150, 64 150"/></circle><circle r="3.2" fill="#B08CFA"><animateMotion dur="3.4s" begin="0.5s" repeatCount="indefinite" path="M0 112.5 C 46 112.5, 40 150, 64 150"/></circle><circle r="3.2" fill="#35D0E5"><animateMotion dur="3.8s" begin="1.0s" repeatCount="indefinite" path="M0 187.5 C 46 187.5, 40 150, 64 150"/></circle><circle r="3.2" fill="#9AA8FF"><animateMotion dur="4.2s" begin="1.5s" repeatCount="indefinite" path="M0 262.5 C 46 262.5, 40 150, 64 150"/></circle><circle r="3.4" fill="#E5EAFF"><animateMotion dur="1.8s" repeatCount="indefinite" path="M64 150 L128 150"/></circle></svg><div class="eng"><svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></div><div class="engl" data-i="el">Analytics engine</div></div>
+        <div class="main"><div class="shot" id="shot" hidden><div class="chrome"><i></i><i></i><i></i><span id="shotu"></span></div><div class="frame" id="shotf"><iframe id="shotframe" title="Dashboard preview" tabindex="-1" scrolling="no" loading="lazy"></iframe></div></div>
+          <div class="shot ph" id="glass"><span data-i="ph">Your first analysed company appears here as a live dashboard.</span></div></div>
+      </div></div>
+    </div>
+    <div class="tiles3"><div class="t3"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg><b data-i="t1">Public data only</b><p data-i="t1d">Everything comes from information published on the Saudi Exchange. Nothing confidential or internal.</p></div><div class="t3"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 010 18M12 3a14 14 0 000 18"/></svg><b data-i="t2">English and Arabic</b><p data-i="t2d">Full right-to-left Arabic, light and dark looks, and phone and computer layouts.</p></div><div class="t3"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg><b data-i="t3">Simple what-if forecasts</b><p data-i="t3d">Move a few sliders and see how results could change. Illustrative only, not advice.</p></div></div>
+  </div>
+</header>
+<main><div class="wrap">
+  
+</div></main>
+<section class="s sec" id="companies"><div class="wrap"><h3 class="lab" data-i="an">Analysed companies</h3><div class="grid" id="grid"></div></div></section>
+<section class="s" id="request" hidden><div class="wrap"><div class="reqbox">
+  <div><h2 data-i="rq1">Can't find a company?</h2><p data-i="rq2">Request it and we will analyse it and add it to the list. You will be told when it is ready if you leave an email.</p></div>
+  <form id="reqForm" novalidate>
+    <div><label for="rqCode" data-i="rq3">Tadawul code</label><input id="rqCode" inputmode="numeric" maxlength="6" placeholder="7203" autocomplete="off" required></div>
+    <div><label for="rqName" data-i="rq4">Company name (optional)</label><input id="rqName" maxlength="80" autocomplete="off"></div>
+    <div class="full"><label for="rqMail" data-i="rq5">Your email (optional, so we can tell you when it is ready)</label><input id="rqMail" type="email" maxlength="120" autocomplete="email"></div>
+    <input class="hp" id="rqHp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <div class="full"><button class="go" id="rqGo" type="submit" data-i="rq6">Request this company</button></div>
+    <div class="full rmsg" id="rqMsg"></div>
+  </form></div></div></section>
+<section class="s alt" id="about"><div class="wrap center">
+  <h2 class="big" data-i="h2">Everything a listed company has published, in one place</h2>
+  <p class="sublede" data-i="sub">Instead of opening dozens of reports and files, read one clear analysis built from the same public information.</p>
+  <div class="blocks">
+    <div class="blk"><div class="hd"><span class="ch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l5-6 4 3 6-8"/><path d="M3 21h18"/></svg></span><h3 data-i="b1">Results &amp; margins</h3></div><p data-i="b1d">Quarterly and yearly results, with growth and profit margins compared over time.</p></div>
+    <div class="blk"><div class="hd"><span class="ch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="6" rx="1"/><rect x="4" y="14" width="16" height="6" rx="1"/></svg></span><h3 data-i="b2">Balance sheet &amp; cash</h3></div><p data-i="b2d">Assets, debts and equity shown next to profit and cash flow.</p></div>
+    <div class="blk"><div class="hd"><span class="ch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v8M9.5 10.5h4a1.5 1.5 0 010 3h-3"/></svg></span><h3 data-i="b3">Dividends &amp; share price</h3></div><p data-i="b3d">Every dividend and yield, plus daily share price history and simple valuation ratios.</p></div>
+    <div class="blk"><div class="hd"><span class="ch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></span><h3 data-i="b4">Forecast &amp; scenario lab</h3></div><p data-i="b4d">A what-if model with cautious, base and optimistic cases. Move the sliders to see the effect.</p></div>
+    <div class="blk"><div class="hd"><span class="ch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.4 5.2 5.6.6-4.2 3.8 1.2 5.6L12 15.2 7 18.2l1.2-5.6L4 8.8l5.6-.6z"/></svg></span><h3 data-i="b5">Key insights</h3></div><p data-i="b5d">Findings in plain language, each linked to the announcement it comes from.</p></div>
+    <div class="blk"><div class="hd"><span class="ch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 010 18M12 3a14 14 0 000 18"/></svg></span><h3 data-i="b6">English &amp; Arabic</h3></div><p data-i="b6d">Full Arabic and English, light and dark looks, phone and computer layouts, and Excel and CSV files for your own models.</p></div>
+  </div></div></section>
+<section class="s" id="how"><div class="wrap center"><h2 class="big" data-i="h3">From public disclosures to one clear analysis</h2><p class="sublede" data-i="sub3">Three steps, using only information that anyone can see on the exchange website.</p>
+  <div class="steps"><div><span class="num">1</span><b data-i="s1">Pick a company</b><span data-i="s1d">Any company on the Saudi Exchange main market can be added on request.</span></div>
+    <div><span class="num">2</span><b data-i="s2">Public data is collected</b><span data-i="s2d">Results announcements, company profile, dividends and daily prices, read exactly as any visitor sees them.</span></div>
+    <div><span class="num">3</span><b data-i="s3">Analysis is generated</b><span data-i="s3d">Margins, growth, cash conversion, leverage, valuation, seasonality, forecasts and plain-language insights.</span></div></div></div></section>
+<section class="s alt"><div class="wrap"><div class="pbox">
+  <div class="pi"><div class="plate"><img src="partners/tadawul.svg" alt="Saudi Exchange (Tadawul)" onerror="if(!this.dataset.t){this.dataset.t=1;this.src='partners/tadawul.png'}else{this.parentNode.classList.add('txt');this.replaceWith(document.createTextNode('Saudi Exchange · Tadawul'))}"></div><div class="t" data-i="p1">Data source<br>Saudi Exchange public disclosures</div></div>
+  <div class="sep"></div>
+  <div class="pi" style="justify-content:flex-end"><div class="t" data-i="p2" style="text-align:end">Supporting the national agenda<br>Aligned with Vision 2030 transparency goals</div><div class="plate"><img src="partners/vision2030.png" alt="Saudi Vision 2030" onerror="this.parentNode.classList.add('txt');this.replaceWith(document.createTextNode('Vision 2030'))"></div></div>
+  <div class="pnote" data-i="pn">Logos are trademarks of their respective owners and are shown only to indicate the data source and the national agenda this work supports. This portal is independent and is not affiliated with, or endorsed by, the Saudi Exchange, Vision 2030 or any listed company.</div>
+</div></div></section>
+<footer><div class="wrap"><p><b data-i="disc">Important:</b> <span data-i="discd">This portal is an independent analytical aid built solely from public information published on the Saudi Exchange (Tadawul). It is not an official publication of any listed company, figures are not audited statements, forecasts are illustrative model outputs, and nothing here is investment, legal or tax advice or a recommendation to buy, sell or hold any security.</span></p></div></footer>
+<script>window.SMFA_CONFIG = {};</script>
+<script>
+const AR = {rqb:"اطلب شركة", rq1:"لا تجد شركتك؟", rq2:"اطلب إضافتها وسنحللها ونضيفها إلى القائمة. وسنخبرك عند جاهزيتها إذا تركت بريدك.", rq3:"رمز الشركة في تداول", rq4:"اسم الشركة (اختياري)", rq5:"بريدك الإلكتروني (اختياري، لنخبرك عند الجاهزية)", rq6:"اطلب هذه الشركة", cu1:"أداة جمع تداول قديمة.", cu2:"الشعارات وبعض الإصلاحات تحتاج إلى أحدث نسخة.", cu3:"تحديث الأداة", cu4:"(اضغط Install أو Reinstall ثم ابدأ التحليل مرة أخرى)", h1a:"افهم أي", h1b:"شركة سعودية مدرجة", h1c:"في دقائق.", eye:"تحليل سوق الأسهم السعودي، ببساطة", lead:"كل ما تنشره الشركة المدرجة، في عرض واحد واضح.", lede:"نجمع المعلومات العامة للشركات المدرجة في السوق السعودي ونحوّلها إلى رسوم واضحة وملاحظات بلغة مبسطة وتوقعات سهلة.", sl1:"النتائج", sl2:"التوزيعات", sl3:"أسعار السهم", sl4:"ملف الشركة", el:"محرك التحليل", ph:"تظهر هنا لوحة أول شركة تم تحليلها.", t1:"بيانات عامة فقط", t1d:"كل شيء من معلومات منشورة في السوق المالية السعودية. لا شيء سري أو داخلي.", t2:"عربي وإنجليزي", t2d:"عربية كاملة من اليمين لليسار، ومظهران فاتح وداكن، وتخطيط للجوال والحاسب.", t3:"توقعات «ماذا لو» بسيطة", t3d:"حرّك بعض المؤشرات لترى كيف قد تتغير النتائج. توضيحية فقط وليست نصيحة.", brand1:"السوق السعودي", brand2:"منصة التحليلات المالية", sr1:"النتائج الربعية", ss1:"إعلانات تداول", sr2:"القوائم السنوية", ss2:"ملف الشركة", sr3:"إشعارات التوزيعات", ss3:"تقويم التوزيعات", sr4:"الأسعار اليومية", ss4:"التقارير التاريخية", sr5:"تعليق الإدارة", ss5:"إفصاحات النتائج", h1:"افهم أي شركة سعودية مدرجة في دقائق.", cta2:"استعرض الشركات المحلَّلة", f1:"مبني على الإفصاحات العامة", q1l:"الشركات المحلَّلة", q1:"استعرض البوابة", q2l:"مختبر التوقعات", q2:"متحفظ · أساسي · متفائل", q3l:"كيف تعمل", q3:"ثلاث خطوات بسيطة", h2:"كل ما نشرته الشركة المدرجة، في مكان واحد", sub:"بدل فتح عشرات التقارير والملفات، اقرأ تحليلًا واحدًا واضحًا مبنيًا على المعلومات العامة نفسها.", b1:"النتائج والهوامش", b1d:"النتائج الربعية والسنوية مع النمو وهوامش الربح ومقارنتها عبر الزمن.", b2:"الميزانية والنقد", b2d:"الأصول والديون وحقوق المساهمين بجانب الربح والتدفق النقدي.", b3:"التوزيعات وسعر السهم", b3d:"كل توزيع أرباح والعائد، مع تاريخ سعر السهم اليومي ونسب تقييم بسيطة.", b4:"مختبر التوقعات والسيناريوهات", b4d:"نموذج «ماذا لو» بحالات متحفظة وأساسية ومتفائلة. حرّك المؤشرات لترى الأثر.", b5:"رؤى رئيسية", b5d:"استنتاجات بلغة واضحة، كل منها مرتبط بالإعلان الذي استُمدت منه.", b6:"العربية والإنجليزية", b6d:"عربية وإنجليزية كاملة، ومظهران فاتح وداكن، وتخطيط للجوال والحاسب، وملفات Excel وCSV لنماذجك.", h3:"من الإفصاحات العامة إلى تحليل واحد واضح", sub3:"ثلاث خطوات باستخدام معلومات يراها أي شخص على موقع السوق المالية فقط.", brand:"منصة التحليلات المالية للسوق السعودي", cta1:"تحليل شركة", c1:"مبنية على بيانات تداول العامة فقط", c2:"English · العربية", c3:"مختبر التوقعات والسيناريوهات", c4:"ملفات Excel وCSV لنماذجك الخاصة", f2:"Excel · CSV · جوال", g1:"التحليل جاهز", p1:"مصدر البيانات<br>إفصاحات السوق المالية السعودية العامة", p2:"دعمًا للأجندة الوطنية<br>متوافقة مع أهداف الشفافية في رؤية 2030", pn:"الشعارات علامات تجارية تخص أصحابها، وتُعرض فقط للإشارة إلى مصدر البيانات والأجندة الوطنية التي يدعمها هذا العمل. هذه البوابة مستقلة وليست تابعة أو معتمدة من السوق المالية السعودية أو رؤية 2030 أو أي شركة مدرجة.", oh:"تحليل شركة", op:"اكتب رمز الشركة في تداول (مثل 7203). تفتح البوابة صفحات الشركة العامة في متصفحك أنت وتقرؤها ثم تبني التحليل الكامل هنا — ويمكنك متابعة كل خطوة أدناه.", go:"ابدأ التحليل", cancel:"إلغاء", first:"أول مرة على هذا الجهاز؟", first1:"1. ثبّت إضافة Tampermonkey المجانية في Chrome أو Edge. 2. اضغط", inst:"تثبيت أداة الجمع", first2:"ثم اضغط Install في الصفحة التي تُفتح. يلزم ذلك مرة واحدة فقط.", an:"الشركات التي تم تحليلها", s1:"اختر شركة", s1d:"يمكن إضافة أي شركة في السوق الرئيسية للسوق المالية السعودية عند الطلب.", s2:"جمع البيانات العامة", s2d:"إعلانات النتائج وملف الشركة والتوزيعات والأسعار اليومية — تُقرأ في متصفحك كما يراها أي زائر.", s3:"توليد التحليل", s3d:"الهوامش والنمو وتحويل النقد والرافعة والتقييم والموسمية والتوقعات ورؤى بلغة واضحة.", disc:"تنبيه مهم:", discd:"هذه البوابة أداة تحليلية مستقلة مبنية حصريًا على معلومات عامة منشورة في السوق المالية السعودية (تداول). وهي ليست منشورًا رسميًا لأي شركة مدرجة، والأرقام ليست قوائم مالية مدققة، والتوقعات مخرجات نموذجية توضيحية، ولا يُعدّ أي مما هنا نصيحة استثمارية أو قانونية أو ضريبية أو توصية بشراء أو بيع أو الاحتفاظ بأي ورقة مالية."};
+const EN = {}; document.querySelectorAll("[data-i]").forEach(e => EN[e.dataset.i] = e.innerHTML);
+let lang = "en", LIST = [], LASTJOB = null;
+try{ lang = localStorage.getItem("smfa-lang") || "en"; }catch(e){}
+const T = (en, ar) => lang === "ar" ? ar : en;
+const fm = (v, d = 2) => v == null ? "—" : Number(v).toLocaleString("en-US", {minimumFractionDigits: d, maximumFractionDigits: d});
+const pc = v => v == null ? "—" : (v > 0 ? "+" : "") + (v * 100).toFixed(1) + "%";
+const mono = m => { const w = (m.short || m.name || "").split(/\s+/).filter(x => /^[A-Za-z0-9]/.test(x) && !/^(the|of|and|co|company|group|holding)$/i.test(x)); const ini = ((w[0] || m.code)[0] + (w[1] ? w[1][0] : "")).toUpperCase();
+  return `<svg viewBox="0 0 120 44"><defs><linearGradient id="g${m.code}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0B2A5B"/><stop offset="1" stop-color="#19C68A"/></linearGradient></defs><path d="M8 0h104l8 8v28l-8 8H8l-8-8V8z" fill="url(#g${m.code})"/><text x="60" y="30" text-anchor="middle" font-family="Segoe UI,Arial" font-weight="800" font-size="24" fill="#fff">${ini}</text></svg>`; };
+function $(s){ return document.querySelector(s); }
+let shotCode = null;
+function fitShot(){
+  const sh = $("#shot"), gl = $("#glass"); if(!sh) return;
+  if(!LIST.length){ sh.hidden = true; gl.style.display = ""; return; }
+  const m = LIST[0]; sh.hidden = false; gl.style.display = "none";
+  const fr = $("#shotf"), f = $("#shotframe"), k = fr.clientWidth / 1280;
+  f.style.transform = `scale(${k})`;
+  if(shotCode !== m.code){ shotCode = m.code; f.src = m.code + "/?frame=1#summary"; $("#shotu").textContent = "portal / " + m.code; }
+}
+addEventListener("resize", fitShot);
+function paint(){
+  document.documentElement.lang = lang; document.documentElement.dir = lang === "ar" ? "rtl" : "ltr"; $("#lang").textContent = lang === "ar" ? "English" : "عربي";
+  document.querySelectorAll("[data-i]").forEach(e => { e.innerHTML = lang === "ar" ? (AR[e.dataset.i] ?? EN[e.dataset.i]) : EN[e.dataset.i]; });
+  $("#grid").innerHTML = LIST.length ? LIST.map(m => `<a class="card" style="--cl:${m.color_l || '#4F5FE0'};--cd:${m.color_d || '#8EA2FF'}" href="${m.code}/"><div class="top"><div class="lg">${m.logo ? `<img src="${m.logo}" alt="">` : mono(m)}</div><div><div class="nm">${lang === "ar" ? m.name_ar : m.name}</div><div class="sub">${m.code}${m.sector ? " · " + m.sector : ""}</div></div></div>
+    <div class="px"><b dir="ltr">${fm(m.price)}</b><small>SAR</small><span class="chg ${(m.ytd || 0) >= 0 ? "u" : "d"}" dir="ltr">${m.ytd == null ? "—" : (m.ytd > 0 ? "+" : "") + m.ytd.toFixed(1) + "% " + T("YTD", "منذ بداية العام")}</span></div>
+    <div class="kv"><div>${T("Latest", "آخر فترة")} <b>${m.period || "—"}</b></div><div>${T("Market cap", "القيمة السوقية")} <b dir="ltr">${m.mcap_m ? fm(m.mcap_m / 1000, 1) + "bn" : "—"}</b></div>
+    <div>${T("Revenue YoY", "نمو الإيرادات")} <b class="${(m.yoy_rev || 0) >= 0 ? "pos" : "neg"}" dir="ltr">${pc(m.yoy_rev)}</b></div><div>${T("Net profit YoY", "نمو صافي الربح")} <b class="${(m.yoy_np || 0) >= 0 ? "pos" : "neg"}" dir="ltr">${pc(m.yoy_np)}</b></div></div></a>`).join("")
+    : `<div class="empty" style="grid-column:1/-1">${T("No company analysed yet. Enter a Tadawul code above to create the first one.", "لم يتم تحليل أي شركة بعد. أدخل رمز شركة في تداول أعلاه لإنشاء أول تحليل.")}</div>`;
+  fitShot();
+  if(LIST.length){ const q = $("#qfc"); if(q) q.href = LIST[0].code + "/#fc"; }
+  const tp = $("#tape"); if(LIST.length){ const one = LIST.map(m => `<a class="ti" href="${m.code}/"><b>${m.code}</b><span>${lang === "ar" ? (m.short_ar || m.name_ar) : (m.short || m.name)}</span><span class="pr" dir="ltr">${fm(m.price)}</span><span class="${(m.ytd || 0) >= 0 ? "u" : "d"}" dir="ltr">${(m.ytd || 0) >= 0 ? "▲" : "▼"} ${m.ytd == null ? "" : Math.abs(m.ytd).toFixed(1) + "% " + T("YTD", "منذ بداية العام")}</span></a>`).join("");
+    $("#tapein").innerHTML = one + one + one + one; tp.hidden = false; } else tp.hidden = true;
+  if(LASTJOB) paintJob(LASTJOB);
+}
+$("#lang").onclick = () => { lang = lang === "ar" ? "en" : "ar"; try{ localStorage.setItem("smfa-lang", lang); }catch(e){} paint(); };
+$("#theme").onclick = () => { const d = document.documentElement.dataset.theme === "dark"; if(d) delete document.documentElement.dataset.theme; else document.documentElement.dataset.theme = "dark"; try{ localStorage.setItem("smfa-theme", d ? "light" : "dark"); }catch(e){} shotCode = null; fitShot(); };
+try{ const t = localStorage.getItem("smfa-theme"); if(t !== "light") document.documentElement.dataset.theme = "dark"; }catch(e){}
+const loadList = () => fetch("companies.json", {cache: "no-store"}).then(r => r.ok ? r.json() : []).catch(() => []).then(j => { LIST = j; paint(); });
+loadList();
+
+
+/* ---- public request form: posts to the endpoint the owner configured (email notification comes from that service) */
+(function(){
+  const CFG = window.SMFA_CONFIG || {}, ON = !!(CFG.request_endpoint || CFG.request_mailto);
+  if(!ON) return;
+  const sec = document.getElementById("request"), btn = document.querySelector(".cta .r"); sec.hidden = false; if(btn) btn.style.display = "inline-block";
+  const form = document.getElementById("reqForm"), msg = document.getElementById("rqMsg"), go = document.getElementById("rqGo");
+  const say = (t, c) => { msg.textContent = t; msg.className = "full rmsg " + (c || ""); };
+  form.addEventListener("submit", async e => {
+    e.preventDefault();
+    const code = document.getElementById("rqCode").value.trim(), name = document.getElementById("rqName").value.trim(), mail = document.getElementById("rqMail").value.trim();
+    if(document.getElementById("rqHp").value) return;                                     // honeypot: bots fill it
+    if(!/^\d{3,6}$/.test(code)){ say(T("Enter the Tadawul code, for example 7203.", "أدخل رمز الشركة في تداول، مثل 7203."), "er"); return; }
+    if(mail && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail)){ say(T("That email address does not look right.", "عنوان البريد الإلكتروني غير صحيح."), "er"); return; }
+    const have = LIST.find(m => m.code === code);
+    if(have){ say(T("That company is already available: ", "هذه الشركة متوفرة بالفعل: ") + (lang === "ar" ? have.name_ar : have.name), "ok"); return; }
+    const subject = "Company request: " + code + (name ? " (" + name + ")" : "");
+    if(CFG.request_endpoint){
+      go.disabled = true; say(T("Sending…", "جارٍ الإرسال…"));
+      try{
+        const r = await fetch(CFG.request_endpoint, {method: "POST", headers: {"Content-Type": "application/json", "Accept": "application/json"},
+          body: JSON.stringify(Object.assign({}, CFG.request_extra || {}, {code, company: name, email: mail, subject, _subject: subject, page: location.href.split("#")[0]}))});
+        if(r.ok){ say(T("Thank you. Your request for " + code + " was sent.", "شكرًا لك. تم إرسال طلبك للشركة " + code + "."), "ok"); form.reset(); }
+        else say(T("Could not send the request. Please try again later.", "تعذر إرسال الطلب. حاول مرة أخرى لاحقًا."), "er");
+      }catch(err){ say(T("Could not send the request. Please try again later.", "تعذر إرسال الطلب. حاول مرة أخرى لاحقًا."), "er"); }
+      go.disabled = false;
+    } else {
+      location.href = "mailto:" + CFG.request_mailto + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent("Please add the Tadawul company " + code + (name ? " (" + name + ")" : "") + (mail ? "\nReply to: " + mail : ""));
+    }
+  });
+})();
+</script></body></html>
