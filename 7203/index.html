@@ -77,6 +77,15 @@ p.lede{color:var(--muted);margin:0 0 14px;max-width:980px}
 .grid{display:grid;gap:14px}
 .kpis{grid-template-columns:repeat(auto-fill,minmax(190px,1fr));margin-bottom:16px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:14px 16px}
+.fg{margin-bottom:14px}.fgwrap{display:grid;grid-template-columns:minmax(240px,320px) 1fr;gap:22px;align-items:center;margin-top:8px}
+.fgg{text-align:center;position:relative}.fgsvg{width:100%;max-width:320px;display:block;margin:0 auto}
+.fgnum{margin-top:2px;position:relative;line-height:1.1}.fgnum b{font-size:40px;display:block}.fgnum span{font-weight:700;font-size:15px}
+.fgprev{font-size:12px;color:var(--muted);margin-top:8px}.fgprev b{color:var(--ink)}
+.fgcomp{display:grid;gap:9px}.fgr{display:grid;grid-template-columns:150px 1fr 30px;gap:4px 10px;align-items:center}
+.fgn{font-size:13px;font-weight:600}.fgb{height:8px;background:color-mix(in srgb,var(--muted) 22%,transparent);border-radius:6px;overflow:hidden}.fgb i{display:block;height:100%;border-radius:6px}
+.fgv{font-size:13px;font-weight:700;text-align:end;direction:ltr}.fgd{grid-column:1/-1;font-size:11.5px;color:var(--muted);margin-top:-2px}
+.fgfoot{margin-top:12px}
+@media(max-width:700px){.fgwrap{grid-template-columns:1fr}.fgr{grid-template-columns:120px 1fr 28px}}
 .kpi .l{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;font-weight:600}
 .kpi .v{font-size:26px;font-weight:650;margin:2px 0;font-variant-numeric:tabular-nums}
 .kpi .d{font-size:12px;color:var(--muted)}
@@ -1242,6 +1251,7 @@ a.src.inl:hover,.symnote a,.credit a.ln{color:var(--link)}
 <section class="view" id="v-px">
   <h2 class="sec">Share price &amp; valuation</h2>
   <p class="lede" id="ledePx"></p>
+  <div class="card fg" id="fgCard"></div>
   <div class="grid kpis" id="pxKpis"></div>
   <div class="toolbar"><div class="seg" id="rng"></div></div>
   <div class="grid cols2">
@@ -1923,9 +1933,57 @@ RENDER_div = function(){
     gcol("dps", "DPS (SAR)", v => v.toFixed(2)), gcol("price_at_eligibility", "Price at record", v => fm(v, 1)), gcol("yield_pct", "Yield", v => pc(v, 2)), gcol("cash_paid_m", "Cash paid (SAR m)", v => fm(v))], dv);
 };
 
+/* ================================================================== FEAR & GREED (stock sentiment, 0-100, from this company's own public price & volume data) */
+function fearGreed(){
+  const P = D.prices, c = P.c, n = c.length; if(n < 130) return null;
+  const clamp = v => Math.max(0, Math.min(100, v)), sc = (v, lo, hi) => clamp((v - lo) / (hi - lo) * 100);
+  const avg = (a, i, j) => { let s = 0; for(let k = i; k < j; k++) s += a[k]; return s / (j - i); };
+  const rets = []; for(let i = 1; i < n; i++) rets.push(c[i] / c[i - 1] - 1);
+  const sd = (a) => { const m = a.reduce((x, y) => x + y, 0) / a.length; return Math.sqrt(a.reduce((x, y) => x + (y - m) * (y - m), 0) / a.length); };
+  const last = c[n - 1], w = Math.min(252, n), hi = Math.max(...P.h.slice(-w)), lo = Math.min(...P.l.slice(-w));
+  const ma125 = avg(c, n - 125, n), ma50 = avg(c, n - 50, n), ma200 = n >= 200 ? avg(c, n - 200, n) : avg(c, 0, n);
+  const vol20 = sd(rets.slice(-20)), volY = sd(rets.slice(-w));
+  const r1m = last / c[n - 22] - 1;
+  const parts = [
+    {k: "Momentum", ar: "الزخم", v: sc(last / ma125 - 1, -0.15, 0.15), d: `Price vs 125-day average: ${((last / ma125 - 1) * 100).toFixed(1)}%`, da: `السعر مقابل متوسط 125 يومًا: ${((last / ma125 - 1) * 100).toFixed(1)}%`},
+    {k: "52-week position", ar: "الموقع في نطاق 52 أسبوعًا", v: sc(last - lo, 0, hi - lo), d: `${(((last - lo) / (hi - lo)) * 100).toFixed(0)}% of the way from the 52-week low to the high`, da: `${(((last - lo) / (hi - lo)) * 100).toFixed(0)}٪ من المسافة بين أدنى وأعلى سعر خلال 52 أسبوعًا`},
+    {k: "Trend", ar: "الاتجاه", v: sc(ma50 / ma200 - 1, -0.1, 0.1), d: `50-day vs 200-day average: ${((ma50 / ma200 - 1) * 100).toFixed(1)}%`, da: `متوسط 50 يومًا مقابل 200 يوم: ${((ma50 / ma200 - 1) * 100).toFixed(1)}%`},
+    {k: "Volatility", ar: "التذبذب", v: sc(2 - vol20 / volY, 0, 1.5), d: `Last 20 days are ${(vol20 / volY).toFixed(1)}x as volatile as the past year (calmer = greed)`, da: `آخر 20 يومًا بتذبذب ${(vol20 / volY).toFixed(1)} ضعف السنة الماضية (الهدوء = جشع)`},
+    {k: "1-month move", ar: "حركة الشهر", v: sc(r1m, -0.1, 0.1), d: `Price change over the last month: ${(r1m * 100).toFixed(1)}%`, da: `تغيّر السعر خلال الشهر الأخير: ${(r1m * 100).toFixed(1)}%`}
+  ];
+  const score = Math.round(parts.reduce((s, p) => s + p.v, 0) / parts.length);
+  const prev = (() => { const m = n - 22; if(m < 130) return null; const cc = c.slice(0, m + 1); const l2 = cc[m], w2 = Math.min(252, m + 1);
+    const hi2 = Math.max(...P.h.slice(m + 1 - w2, m + 1)), lo2 = Math.min(...P.l.slice(m + 1 - w2, m + 1)), a = (x, i, j) => avg(x, i, j);
+    const rr = []; for(let i = 1; i <= m; i++) rr.push(c[i] / c[i - 1] - 1);
+    const p2 = [sc(l2 / a(c, m - 124, m + 1) - 1, -0.15, 0.15), sc(l2 - lo2, 0, hi2 - lo2), sc(a(c, m - 49, m + 1) / (m >= 200 ? a(c, m - 199, m + 1) : a(c, 0, m + 1)) - 1, -0.1, 0.1), sc(2 - sd(rr.slice(-20)) / sd(rr.slice(-w2)), 0, 1.5), sc(l2 / c[m - 21] - 1, -0.1, 0.1)];
+    return Math.round(p2.reduce((x, y) => x + y, 0) / 5); })();
+  return {score, parts, prev};
+}
+const FG_ZONES = [[0, 25, "Extreme Fear", "خوف شديد", "#E5484D"], [25, 45, "Fear", "خوف", "#F08A3C"], [45, 56, "Neutral", "محايد", "#E6C14A"], [56, 76, "Greed", "جشع", "#7BC96B"], [76, 100.01, "Extreme Greed", "جشع شديد", "#2FB36A"]];
+const fgZone = s => FG_ZONES.find(z => s >= z[0] && s < z[1]) || FG_ZONES[4];
+function renderFG(){
+  const box = $("#fgCard"); if(!box) return;
+  const ar = window.I18N && I18N.lang === "ar", T = (e, a) => ar ? a : e, r = fearGreed();
+  if(!r){ box.style.display = "none"; return; }
+  box.style.display = "";
+  const cx = 150, cy = 140, R = 118, pt = (v, rad) => { const a = Math.PI * (1 - v / 100); return [cx + rad * Math.cos(a), cy - rad * Math.sin(a)]; };
+  const arc = (v0, v1) => { const [x0, y0] = pt(v0 + 0.6, R), [x1, y1] = pt(v1 - 0.6, R); return `<path d="M${x0.toFixed(1)} ${y0.toFixed(1)} A${R} ${R} 0 0 1 ${x1.toFixed(1)} ${y1.toFixed(1)}" stroke="${FG_ZONES.find(z => z[0] === v0)[4]}" stroke-width="22" fill="none"/>`; };
+  const z = fgZone(r.score), [nx, ny] = pt(r.score, R - 30), zn = ar ? z[3] : z[2];
+  const svg = `<svg viewBox="0 0 300 172" class="fgsvg" role="img" aria-label="${T("Sentiment gauge", "مؤشر المعنويات")} ${r.score} ${zn}">${FG_ZONES.map(q => arc(q[0], Math.min(q[1], 100))).join("")}
+    <line x1="${cx}" y1="${cy}" x2="${nx.toFixed(1)}" y2="${ny.toFixed(1)}" stroke="var(--ink)" stroke-width="5" stroke-linecap="round"/><circle cx="${cx}" cy="${cy}" r="11" fill="var(--panel)" stroke="var(--ink)" stroke-width="4"/>
+    <text x="22" y="164" font-size="11" fill="var(--muted)" text-anchor="middle">0</text><text x="278" y="164" font-size="11" fill="var(--muted)" text-anchor="middle">100</text></svg>`;
+  const bar = p => `<div class="fgr"><div class="fgn">${ar ? p.ar : p.k}</div><div class="fgb"><i style="width:${p.v.toFixed(0)}%;background:${fgZone(p.v)[4]}"></i></div><div class="fgv">${p.v.toFixed(0)}</div><div class="fgd">${ar ? p.da : p.d}</div></div>`;
+  const chg = r.prev == null ? "" : ` · ${T("a month ago", "قبل شهر")}: <b>${r.prev}</b> (${fgZone(r.prev)[ar ? 3 : 2]})`;
+  box.innerHTML = `<h3>${T("Fear & Greed gauge", "مؤشر الخوف والجشع")}</h3><p class="note">${T("How nervous or confident buyers of Elm look right now, scored 0 (extreme fear) to 100 (extreme greed)", "مدى قلق أو ثقة المشترين في علم حاليًا، من 0 (خوف شديد) إلى 100 (جشع شديد)")}</p>
+    <div class="fgwrap"><div class="fgg">${svg}<div class="fgnum"><b style="color:${z[4]}">${r.score}</b><span>${zn}</span></div><div class="fgprev">${T("Now", "الآن")}${chg}</div></div>
+    <div class="fgcomp">${r.parts.map(bar).join("")}</div></div>
+    <p class="note fgfoot">${T("Calculated here from this company's own public Tadawul prices (momentum, 52-week position, trend, volatility, 1-month move), equally weighted. It is not the crypto Fear & Greed Index, is a descriptive indicator only and is not investment advice.", "يُحسب هنا من أسعار الشركة العامة في تداول (الزخم، الموقع في نطاق 52 أسبوعًا، الاتجاه، التذبذب، حركة الشهر) بأوزان متساوية. هو ليس مؤشر الخوف والجشع للعملات المشفرة، ومؤشر وصفي فقط وليس نصيحة استثمارية.")}</p>`;
+}
+
 /* ================================================================== SHARE PRICE */
 let range = "ALL";
 RENDER_px = function(){
+  renderFG();
   const p = D.price_stats, s = D.snapshot, P = D.prices;
   const ann = p.annual;
   const lastPE = [...P.pe].reverse().find(v => v != null);
