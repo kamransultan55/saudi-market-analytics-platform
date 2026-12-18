@@ -77,6 +77,7 @@ p.lede{color:var(--muted);margin:0 0 14px;max-width:980px}
 .grid{display:grid;gap:14px}
 .kpis{grid-template-columns:repeat(auto-fill,minmax(190px,1fr));margin-bottom:16px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:14px 16px}
+@media(min-width:1000px){.grid.kpis.gmk{grid-template-columns:repeat(3,minmax(0,1fr))}}.card.kpi .spk{position:absolute;inset-inline-end:16px;bottom:16px;width:96px;height:30px;opacity:.95;pointer-events:none}
 .fg{margin-bottom:14px}.fgwrap{display:grid;grid-template-columns:minmax(240px,320px) 1fr;gap:22px;align-items:center;margin-top:8px}
 .fgg{text-align:center;position:relative}.fgsvg{width:100%;max-width:320px;display:block;margin:0 auto}
 .fgnum{margin-top:2px;position:relative;line-height:1.1}.fgnum b{font-size:40px;display:block}.fgnum span{font-weight:700;font-size:15px}
@@ -1109,7 +1110,7 @@ html[dir=rtl] .card,html[dir=rtl] .card.kpi,html[dir=rtl] .card:not(.kpi),html[d
 .sbox a:hover,.sbox .sm:hover,.sbox .sm:focus,#srcpop a:hover{background:color-mix(in srgb,var(--link) 18%,transparent)!important}
 a.src.inl:hover,.symnote a,.credit a.ln{color:var(--link)}
 .srcline .sn,.disc b.hl,.notice .nh b,.aidisc .nh b{color:var(--link)}
-.logo{position:relative}.lgEdit{display:none;position:absolute;top:-9px;right:-9px;width:24px;height:24px;border-radius:50%;border:1px solid var(--btn-bd);background:var(--btn-bg);color:var(--hdr-ink);font-size:12px;cursor:pointer;place-items:center;padding:0}body.owner .lgEdit{display:grid}html.in-frame .lgEdit{display:none!important}@media(max-width:760px){.lgEdit{display:none!important}}
+.logo{position:relative}.lgEdit{display:none;position:absolute;inset-inline-end:4px;bottom:4px;width:22px;height:22px;border-radius:6px;border:0;background:rgba(14,27,51,.78);color:#fff;font-size:11px;cursor:pointer;place-items:center;padding:0;opacity:0;transition:opacity .15s}.logo:hover .lgEdit,.lgEdit:focus-visible{opacity:1}body.owner .lgEdit{display:grid}html.in-frame .lgEdit{display:none!important}@media(max-width:760px){.lgEdit{display:none!important}}
 .tick .chg.neg{background:var(--chip-neg)!important;color:var(--neg)!important}
 
 /* ===== announcements on the price chart ===== */
@@ -1120,6 +1121,30 @@ a.src.inl:hover,.symnote a,.credit a.ln{color:var(--link)}
 .newsPin .ni2 a{color:var(--link);font-weight:700;text-decoration:none}.newsPin .ni2 a:hover{text-decoration:underline}
 .newsPin .ni2 small{display:block;color:var(--muted);margin-top:2px}
 .newsPin .nk{display:inline-block;margin-inline-end:8px;padding:0 8px;border-radius:999px;border:1px solid var(--line);font-size:11px;font-weight:700;color:var(--muted)}
+#cmNews{margin:0 22px 8px;max-height:150px;overflow:auto;flex:none}#cmNews[hidden]{display:none}
+/* one-line amber warning disclaimer */
+#disc{background:#FFC53D!important;border:0!important;border-bottom:2px solid #D98E00!important;color:#1B1300!important;margin:0}
+html[dir=rtl] #disc{border:0!important;border-bottom:2px solid #D98E00!important}
+#disc .wrap{flex-wrap:nowrap;align-items:center;gap:10px;min-height:30px}
+#disc .wrap > span:first-child{min-width:0;flex:1;overflow:hidden}
+#disc .di{display:none}
+#disc #discTxt{display:flex;flex-wrap:nowrap;align-items:center;white-space:nowrap;overflow:hidden;gap:0;font-size:13.5px;min-width:0}
+#disc #discTxt .dl{display:inline-block;flex:0 0 auto;background:#1B1300;color:#FFD45C;margin-inline-end:14px;font-size:11.5px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;padding:2px 10px;border-radius:999px}
+#disc #discTxt .dseg{display:inline-flex;flex:0 0 auto;align-items:center;padding:0 12px;border:0;border-inline-start:1px solid rgba(27,19,0,.35);color:#1B1300;line-height:1.3}
+#disc #discTxt .dl + .dseg{border:0;padding-inline-start:0}
+#disc #discTxt .dseg b{color:#1B1300!important;font-weight:700;font-size:inherit}
+#disc .x{flex:0 0 auto;color:#1B1300!important;border:1px solid rgba(27,19,0,.45)!important;background:transparent}
+#disc .x:hover{background:rgba(27,19,0,.1)}
+@media(max-width:900px){#disc #discTxt{font-size:12px}#disc #discTxt .d4{display:none}#disc #discTxt .dseg{padding:0 8px}}
+@media(max-width:620px){#disc #discTxt{font-size:11px}#disc #discTxt .dl,#disc #discTxt .d3{display:none}#disc #discTxt .dl + .dseg{padding-inline-start:0}}
+/* coloured icons on the amber disclaimer */
+#disc #discTxt .dseg{gap:7px}
+#disc #discTxt .dseg i{flex:0 0 auto;width:19px;height:19px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:11.5px;font-weight:900;line-height:1;color:#fff;box-shadow:0 0 0 2px rgba(255,255,255,.75)}
+#disc #discTxt .dseg i.red{background:#D92D3A}#disc #discTxt .dseg i.grn{background:#0E8F55}#disc #discTxt .dseg i.blu{background:#1D5FD1}#disc #discTxt .dseg i.pur{background:#6D3FC9}
+@media(max-width:620px){#disc #discTxt .dseg i{width:15px;height:15px;font-size:9.5px;box-shadow:none}#disc #discTxt .dseg{gap:4px}}
+.logo.nologo .lgEdit{opacity:1;width:auto;height:22px;padding:0 9px;font-weight:700;font-size:11px;background:#1D5FD1;bottom:-9px;white-space:nowrap}
+html[dir=rtl] .card.kpi .pill{margin-right:0;margin-left:6px;margin-inline-end:6px}
+.card.kpi .sbox{flex-wrap:wrap}.card.kpi .sbox a{white-space:nowrap}
 </style>
 </head>
 <body>
@@ -1209,6 +1234,7 @@ a.src.inl:hover,.symnote a,.credit a.ln{color:var(--link)}
 <section class="view" id="v-cost">
   <h2 class="sec">Margins, cost structure &amp; revenue mix</h2>
   <p class="lede" id="ledeCost"></p>
+  <div class="grid kpis gmk" id="costKpis"></div>
   <div class="grid cols2">
     <div class="card"><h3>Margin trends</h3><p class="note">% of revenue, quarterly</p><div class="chart tall"><canvas id="cMargins"></canvas></div></div>
     <div class="card"><h3>Gross profit vs operating expenses</h3><p class="note">SAR m (bars) · opex as % of revenue (line)</p><div class="chart tall"><canvas id="cOpex"></canvas></div></div>
@@ -1253,7 +1279,7 @@ a.src.inl:hover,.symnote a,.credit a.ln{color:var(--link)}
   <p class="lede" id="ledePx"></p>
   <div class="card fg" id="fgCard"></div>
   <div class="grid kpis" id="pxKpis"></div>
-  <div class="toolbar"><div class="seg" id="rng"></div></div>
+  <div class="toolbar"><div class="seg" id="rng"></div><div class="seg" id="ctype"></div></div>
   <div class="grid cols2">
     <div class="card"><h3>Closing price with 50- &amp; 200-day averages</h3><p class="note">SAR</p><div class="chart tall"><canvas id="cPx"></canvas></div><div class="newsPin" id="pxNews"></div></div>
     <div class="card"><h3>Volume &amp; drawdown from peak</h3><p class="note">Shares traded (bars) · drawdown % (line)</p><div class="chart tall"><canvas id="cVol"></canvas></div></div>
@@ -1531,10 +1557,11 @@ const gcol = (k, h, f, cf) => ({h, k, f, c: cf});
 function renderNotices(){
   const ar = window.I18N && I18N.lang === "ar", T2 = (e, a) => ar ? a : e, LI = "https://www.linkedin.com/in/kamran-ahmed-ab81ab17/";
   const dt = document.getElementById("discTxt");
-  if(dt) dt.innerHTML = `<span class="dl">${T2("Disclaimer", "إخلاء مسؤولية")}</span>` +
-    `<span class="dseg"><i class="ok">✓</i><b>${T2("Public data only", "بيانات عامة فقط")}</b> <em>${T2("Saudi Exchange (Tadawul)", "السوق المالية السعودية (تداول)")}</em></span>` +
-    `<span class="dseg"><i class="ok">✓</i><b>${T2("No confidential or internal", "لا بيانات سرية أو داخلية")}</b> <em>${T2("Al Moammar Information Systems data", "لدى Al Moammar Information Systems Co.")}</em></span>` +
-    `<span class="dseg"><i class="wn">!</i><b>${T2("Not investment advice", "ليست نصيحة استثمارية")}</b> <em>${T2("Forecasts are examples; figures are unaudited", "التوقعات أمثلة توضيحية والأرقام غير مدققة")}</em></span>`;
+  if(dt) dt.innerHTML = `<span class="dl">⚠ ${T2("Disclaimer", "تنبيه")}</span>` +
+    `<span class="dseg"><i class="red" aria-hidden="true">!</i><b>${T2("Not investment advice", "ليست نصيحة استثمارية")}</b></span>` +
+    `<span class="dseg"><i class="grn" aria-hidden="true">✓</i><b>${T2("Public Tadawul data only", "بيانات تداول العامة فقط")}</b></span>` +
+    `<span class="dseg d3"><i class="blu" aria-hidden="true">i</i><b>${T2("Unofficial, unaudited", "غير رسمية وغير مدققة")}</b></span>` +
+    `<span class="dseg d4"><i class="pur" aria-hidden="true">↗</i><b>${T2("Forecasts are illustrative", "التوقعات توضيحية")}</b></span>`;
   const f = document.getElementById("foot"); if(!f) return;
   const ic1 = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5L16 9.5"/></svg>';
   const ic2 = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>';
@@ -1621,6 +1648,7 @@ const TILE = {
  "Equity / leverage": ["bank", "--c1"], cf_ytd: ["cash", "--c2"], "Share price": ["line", "--c3"], "P/E (TTM) · Market cap": ["scale", "--c4"],
  dps_last: ["gift", "--c3"], dps_cagr: ["trend", "--c2"], "Latest declaration": ["calendar", "--c5"], "TTM dividends (record date)": ["coins", "--c4"],
  cash_ret: ["cash", "--c2"], "Dividends since listing": ["gift", "--c3"],
+ gp_q: ["layers", "--c2"], gm_q: ["percent", "--c3"], gp_ttm: ["coins", "--c4"], gm_ttm: ["percent", "--c5"], gp_ytd: ["calendar", "--c5"], gm_peak: ["target", "--c3"],
  "Last close": ["tag", "--c3"], "YTD": ["calendar", "--c5"], "52-week range": ["range", "--c4"], "Max drawdown (since listing)": ["down", "--c3"],
  "Since listing": ["flag", "--c2"], "P/E (TTM) · P/B": ["scale", "--c4"], "Avg. daily turnover (YTD)": ["activity", "--c2"],
  fc_np0: ["coins", "--c4"], fc_rev1: ["trend", "--c2"], fc_np1: ["wallet", "--c4"], fc_eps1: ["pie", "--c5"],
@@ -1658,8 +1686,9 @@ const nz2 = a => a.filter(Boolean);
 const Q4S = nz2(D.quarterly.slice(-4).map(r => annQ(r.period)));
 const divL = n => D.div.slice(-n).map(d => `div:${d.announced}|${d.announced}`);
 const divFY = fy => D.div.filter(d => d.fy === fy).map(d => `div:${d.announced}|${d.announced}`);
-const PRO = ["profile|Al Moammar Information Systems profile"], MET = ["model|Method"], LQA = nz2([annQ(LQ)]);
+const PRO = ["profile|Tadawul profile"], MET = ["model|Method"], LQA = nz2([annQ(LQ)]);
 const TILE_SRC = {
+ gp_q: LQA, gm_q: LQA, gp_ttm: Q4S, gm_ttm: Q4S, gp_ytd: LQA, gm_peak: ["reg|Source register"],
  "TTM revenue": Q4S, "TTM net profit": Q4S, ytd_rev: LQA, ytd_np: LQA, q_opm: LQA, q_np: LQA,
  "TTM EPS": Q4S, "ROE (TTM)": Q4S.concat(nz2([annQ(X.year_ago_period)])), "Equity / leverage": LQA.concat(PRO), cf_ytd: PRO, "Share price": PRO, "P/E (TTM) · Market cap": PRO,
  dps_last: divFY(FYD), dps_cagr: divFY(X.cagr_from).concat(divFY(FYD)), "Latest declaration": divL(2), "TTM dividends (record date)": divL(2), cash_ret: divFY(FYD), "Dividends since listing": ["regdiv|Dividend register"],
@@ -1672,10 +1701,10 @@ const INS_SRC = {
  "Cost": nz2([annQ(X.prev_period), annQ(LQ)]), "Mix": nz2([annQ(LQ)]), "Balance sheet": nz2([annFY(FYD), annQ(LQ)]).concat(PRO),
  "Cash": PRO, "Dividends": divL(3), "Stock": PRO.concat(MET), "Seasonality": nz2([annFY(FYD - 2), annFY(FYD - 1), annFY(FYD)])
 };
-const CARD_SRC = {summary: ["reg|Source register"], income: ["reg|Source register"], cost: ["reg|Source register"], bs: ["reg|Source register", "profile|Al Moammar Information Systems profile"],
-  div: ["regdiv|Dividend register"], px: ["profile|Al Moammar Information Systems profile", "model|Method"], fc: ["model|Method"]};
-const SEC_LINE = {summary: ["profile|Al Moammar Information Systems profile", "reg|Source register", "regdiv|Dividend register"], income: ["reg|Source register", "profile|Al Moammar Information Systems profile"], cost: ["reg|Source register"],
-  bs: ["profile|Al Moammar Information Systems profile", "reg|Source register"], div: ["regdiv|Dividend register", "profile|Al Moammar Information Systems profile"], px: ["profile|Al Moammar Information Systems profile", "model|Method"], fc: ["reg|Source register", "model|Method"]};
+const CARD_SRC = {summary: ["reg|Source register"], income: ["reg|Source register"], cost: ["reg|Source register"], bs: ["reg|Source register", "profile|Tadawul profile"],
+  div: ["regdiv|Dividend register"], px: ["profile|Tadawul profile", "model|Method"], fc: ["model|Method"]};
+const SEC_LINE = {summary: ["profile|Tadawul profile", "reg|Source register", "regdiv|Dividend register"], income: ["reg|Source register", "profile|Tadawul profile"], cost: ["reg|Source register"],
+  bs: ["profile|Tadawul profile", "reg|Source register"], div: ["regdiv|Dividend register", "profile|Tadawul profile"], px: ["profile|Tadawul profile", "model|Method"], fc: ["reg|Source register", "model|Method"]};
 function srcBox(list, cls){
   if(!list || !list.length) return "";
   const links = list.map(x => { const i = x.indexOf("|"); const k = x.slice(0, i), t = x.slice(i + 1); return `<a data-s="${k}"${INTERNAL[k] ? "" : ' target="_blank" rel="noopener"'}>${t}</a>`; }).join("");
@@ -1854,7 +1883,32 @@ function drawYtd(){
 }
 
 /* ================================================================== COST */
+function spark(vals){
+  const v = vals.filter(x => x != null); if(v.length < 2) return "";
+  const lo = Math.min(...v), hi = Math.max(...v), W = 96, H = 30, st = W / (v.length - 1);
+  const pts = v.map((x, i) => [(i * st).toFixed(1), (H - 4 - (hi === lo ? 0.5 : (x - lo) / (hi - lo)) * (H - 8)).toFixed(1)]);
+  return `<svg class="spk" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><polyline points="${pts.map(p => p.join(",")).join(" ")}" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/><circle cx="${pts[pts.length - 1][0]}" cy="${pts[pts.length - 1][1]}" r="3" fill="var(--accent)"/></svg>`;
+}
+function renderCostKpis(){
+  const ar = window.I18N && I18N.lang === "ar", T = (e, a) => ar ? a : e, n = Q.length, L = Q[n - 1];
+  const ya = Q.find(r => r.fy === L.fy - 1 && r.q === L.q), pq = n >= 5 ? Q[n - 5] : null;
+  const pts = d => d == null ? "" : `<span class="pill ${d >= 0 ? "pos" : "neg"}">${d >= 0 ? "+" : "−"}${Math.abs(d * 100).toFixed(1)} ${T("pts", "نقطة")}</span>`;
+  const last8 = Q.slice(-8), tag = (e, a) => `${LQ} ${T(e, a)}`;
+  const ttmGM = L.ttm_gp / L.ttm_rev, ttmGMp = pq && pq.ttm_rev ? pq.ttm_gp / pq.ttm_rev : null;
+  const last12 = Q.slice(-12), peak = last12.reduce((b, r) => r.gm > b.gm ? r : b, last12[0]);
+  const withSpark = (h) => h;
+  const k = [
+    withSpark(kpi(tag("gross profit", "إجمالي الربح"), "SAR " + fm(L.gp, 0) + "m", pill(L.yoy_gp) + T("vs year-ago quarter", "عن الربع المماثل"), "gp_q"), last8.map(r => r.gp)),
+    withSpark(kpi(tag("gross margin", "هامش الربح الإجمالي"), pc(L.gm), ya ? pts(L.gm - ya.gm) + T("vs year-ago quarter", "عن الربع المماثل") : "", "gm_q"), last8.map(r => r.gm)),
+    withSpark(kpi(T("TTM gross profit", "إجمالي الربح (12 شهرًا)"), "SAR " + fm(L.ttm_gp / 1000, 2) + "bn", pq && pq.ttm_gp ? pill(L.ttm_gp / pq.ttm_gp - 1) + T("vs prior TTM", "عن الفترة السابقة") : "", "gp_ttm"), Q.slice(-8).map(r => r.ttm_gp)),
+    withSpark(kpi(T("TTM gross margin", "هامش الربح الإجمالي (12 شهرًا)"), pc(ttmGM), ttmGMp != null ? pts(ttmGM - ttmGMp) + T("vs prior TTM", "عن الفترة السابقة") : "", "gm_ttm"), Q.slice(-8).map(r => r.ttm_gp / r.ttm_rev)),
+    kpi(TAG + " " + T("gross profit", "إجمالي الربح"), "SAR " + fm(YTDN.gp / 1000, 2) + "bn", pill(YTDN.yoy_gp) + T("YoY", "سنويًا") + " · " + T("margin", "الهامش") + " " + pc(YTDN.gm), "gp_ytd"),
+    kpi(T("Peak gross margin (3 yrs)", "أعلى هامش ربح إجمالي (3 سنوات)"), pc(peak.gm), `${peak.period} · ${T("latest", "الأخير")} ${pc(L.gm)}`, "gm_peak")
+  ];
+  $("#costKpis").innerHTML = k.join("");
+}
 RENDER_cost = function(){
+  renderCostKpis();
   const lab = Q.map(r => r.period);
   const line = (l, k, c) => ({label: l, data: Q.map(r => r[k]), borderColor: css(c), backgroundColor: css(c), tension: .25, pointRadius: 2, spanGaps: true});
   mk("cMargins", {type: "line", data: {labels: lab, datasets: [line("Gross margin", "gm", "--c1"), line("EBITDA margin", "ebitda_m", "--c5"), line("Operating margin", "opm", "--c3"), line("Net margin", "npm", "--c2")]},
@@ -1907,6 +1961,11 @@ RENDER_bs = function(){
 };
 
 /* ================================================================== DIVIDENDS */
+/* legend for charts where colour carries the meaning inside one series */
+function keyLegend(items){
+  const base = baseOpts().plugins.legend || {}, lab = base.labels || {};
+  return Object.assign({}, base, {display: true, onClick: () => {}, labels: Object.assign({}, lab, {generateLabels: () => items.map(([t, c]) => ({text: window.I18N && I18N.T ? I18N.T(t) : t, fillStyle: c, strokeStyle: c, fontColor: css("--muted"), lineWidth: 0, pointStyle: "circle", hidden: false}))})});
+}
 RENDER_div = function(){
   const dv = D.div, fyd = fyRow(FYD), fy0 = fyRow(X.cagr_from);
   const ttm = dv.filter(d => d.eligibility > X.ttm_from && d.eligibility <= X.asof).reduce((a, d) => a + d.dps, 0);
@@ -1922,13 +1981,13 @@ RENDER_div = function(){
   ].join("");
   const d2 = dv.slice().sort((a, b) => a.announced.localeCompare(b.announced));
   mk("cDiv1", {type: "bar", data: {labels: d2.map(d => d.announced.slice(0, 7) + " " + d.type[0]), datasets: [{label: "DPS (SAR)", data: d2.map(d => d.dps), backgroundColor: d2.map(d => d.type === "Final" ? css("--c1") : css("--c2")), borderRadius: 3}]},
-    options: baseOpts({plugins: {legend: {display: false}, tooltip: {callbacks: {title: c => d2[c[0].dataIndex].announced + " · " + I18N.T(d2[c[0].dataIndex].type) + " (" + I18N.T("FY" + d2[c[0].dataIndex].fy) + ")", label: c => "SAR " + c.raw.toFixed(2)}}}, scales: {x: baseOpts().scales.x, y: ax("y", "SAR / share", v => v.toFixed(1))}})});
+    options: baseOpts({plugins: {legend: keyLegend([...new Set(d2.map(d => d.type))].sort().map(t => [t === "Final" ? "Final dividend" : t + " dividend", t === "Final" ? css("--c1") : css("--c2")])), tooltip: {callbacks: {title: c => d2[c[0].dataIndex].announced + " · " + I18N.T(d2[c[0].dataIndex].type) + " (" + I18N.T("FY" + d2[c[0].dataIndex].fy) + ")", label: c => "SAR " + c.raw.toFixed(2)}}}, scales: {x: baseOpts().scales.x, y: ax("y", "SAR / share", v => v.toFixed(1))}})});
   const AA = A.filter(r => r.dps != null && r.fy > D.ctx.base_fy);
   mk("cDiv2", {data: {labels: AA.map(r => "FY" + r.fy), datasets: [
     {type: "bar", label: "EPS", data: AA.map(r => r.eps), backgroundColor: css("--c1"), borderRadius: 3},
     {type: "bar", label: "DPS", data: AA.map(r => r.dps), backgroundColor: css("--c3"), borderRadius: 3},
     {type: "line", label: "Payout ratio", data: AA.map(r => r.payout), yAxisID: "y1", borderColor: css("--c4"), backgroundColor: css("--c4"), pointRadius: 4}]},
-    options: baseOpts({scales: {x: baseOpts().scales.x, y: ax("y", "SAR", v => v), y1: ax("y1", "", pcTick, {min: 0, max: 0.6})}, plugins: {legend: baseOpts().plugins.legend, tooltip: {callbacks: {label: c => c.dataset.yAxisID === "y1" ? `${c.dataset.label}: ${pc(c.raw)}` : `${c.dataset.label}: SAR ${c.raw.toFixed(2)}`}}}})});
+    options: baseOpts({scales: {x: baseOpts().scales.x, y: ax("y", "SAR", v => v), y1: ax("y1", "", pcTick, {min: 0, suggestedMax: 0.6})}, plugins: {legend: baseOpts().plugins.legend, tooltip: {callbacks: {label: c => c.dataset.yAxisID === "y1" ? `${c.dataset.label}: ${pc(c.raw)}` : `${c.dataset.label}: SAR ${c.raw.toFixed(2)}`}}}})});
   table($("#divTable"), [gcol("announced", "Announced", v => lnk(v, "div:" + v)), gcol("eligibility", "Record date"), gcol("distribution", "Payment date"), gcol("type", "Type"), gcol("fy", "For FY", v => "FY" + v),
     gcol("dps", "DPS (SAR)", v => v.toFixed(2)), gcol("price_at_eligibility", "Price at record", v => fm(v, 1)), gcol("yield_pct", "Yield", v => pc(v, 2)), gcol("cash_paid_m", "Cash paid (SAR m)", v => fm(v))], dv);
 };
@@ -2003,7 +2062,7 @@ RENDER_px = function(){
   drawPx();
   const yrs = ann;
   mk("cYr", {type: "bar", data: {labels: yrs.map(a => a.label), datasets: [{label: "Price return", data: yrs.map(a => a.ret), backgroundColor: yrs.map(a => a.ret >= 0 ? css("--pos") : css("--neg")), borderRadius: 3}]},
-    options: baseOpts({plugins: {legend: {display: false}, tooltip: {callbacks: {label: c => pc(c.raw)}}}, scales: {x: baseOpts().scales.x, y: ax("y", "", pcTick)}})});
+    options: baseOpts({plugins: {legend: keyLegend([["Price up", css("--pos")], ["Price down", css("--neg")]]), tooltip: {callbacks: {label: c => pc(c.raw)}}}, scales: {x: baseOpts().scales.x, y: ax("y", "", pcTick)}})});
   table($("#pxTable"), [gcol("label", "Year"), gcol("close", "Year-end close", v => fm(v, 1)), gcol("ret", "Return", sg, cls), gcol("hi", "High", v => fm(v, 1)), gcol("lo", "Low", v => fm(v, 1)),
     gcol("vol", "Ann. volatility", v => pc(v, 0)), gcol("avg_vol", "Avg daily volume", v => fm(v)), gcol("avg_turnover_m", "Avg daily turnover (SAR m)", v => fm(v, 0))], ann);
 };
@@ -2025,14 +2084,61 @@ function newsMap(){
 const dfmt = iso => { const d = new Date(iso + "T00:00:00"); return (window.I18N && I18N.lang === "ar") ? d.toLocaleDateString("ar-SA-u-nu-latn-ca-gregory", {day: "numeric", month: "short", year: "numeric"}) : d.getDate() + " " + MONS[d.getMonth()] + " " + d.getFullYear(); };
 const kindLbl = (k, ar) => k === "results" ? (ar ? "نتائج مالية" : "Financial results") : k === "dividend" ? (ar ? "توزيعات" : "Dividend") : (ar ? "إعلان" : "Announcement");
 const wrapTxt = (t, n) => { const out = []; let l = ""; String(t).split(" ").forEach(w => { if((l + " " + w).trim().length > n){ out.push(l); l = w; } else l = (l + " " + w).trim(); }); if(l) out.push(l); return out; };
-function pinHint(){ const ar = window.I18N && I18N.lang === "ar"; const b = $("#pxNews"); if(b) b.innerHTML = ar ? "● تشير النقاط على الرسم إلى أيام صدر فيها إعلان في تداول. مرّر على النقطة لقراءة العنوان، وانقر على اليوم لفتح رابط المصدر." : "● Dots on the chart mark days with a Tadawul announcement. Hover a dot to read the headline, click the day to open the source link."; }
-function showNews(idx, day){
-  const ar = window.I18N && I18N.lang === "ar", a = newsMap().get(idx), b = $("#pxNews"); if(!b) return;
-  if(!a){ pinHint(); return; }
+const newsBox = () => $(window.NEWSBOX || "#pxNews");
+function pinHint(){ const ar = window.I18N && I18N.lang === "ar"; const b = newsBox(); if(b) b.innerHTML = ar ? "● تشير النقاط على الرسم إلى أيام صدر فيها إعلان في تداول. مرّر على النقطة لقراءة العنوان، وانقر على اليوم لفتح رابط المصدر." : "● Dots on the chart mark days with a Tadawul announcement. Hover a dot to read the headline, click the day to open the source link."; }
+function showNews(idx, day, list, label){
+  const ar = window.I18N && I18N.lang === "ar", a = list || newsMap().get(idx), b = newsBox(); if(!b) return;
+  if(!a || !a.length){ pinHint(); return; }
   const esc2 = x => String(x).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-  b.innerHTML = `<div class="nh"><b>${dfmt(day)}</b><span>${ar ? "إعلانات تداول في هذا اليوم" : "Tadawul announcements for this trading day"}</span><button class="nx" aria-label="Close">✕</button></div>` +
+  b.innerHTML = `<div class="nh"><b>${label || dfmt(day)}</b><span>${label && label !== dfmt(day) ? (ar ? "إعلانات تداول في هذه الفترة" : "Tadawul announcements in this period") : (ar ? "إعلانات تداول في هذا اليوم" : "Tadawul announcements for this trading day")}</span><button class="nx" aria-label="Close">✕</button></div>` +
     a.map(n => `<div class="ni2"><span class="nk">${kindLbl(n.k, ar)}</span><a href="${annUrl(n.id, ar)}" target="_blank" rel="noopener">${esc2(n.t)} ↗</a><small>${ar ? "أُعلن في" : "Announced"} ${dfmt(n.d)} · ${ar ? "المصدر: السوق المالية السعودية (تداول)" : "Source: Saudi Exchange (Tadawul)"}</small></div>`).join("");
   b.querySelector(".nx").onclick = pinHint;
+}
+/* ------------------------------------------------------------------ share price: line / candlestick switch */
+let pxType = "line"; try{ pxType = localStorage.getItem("px-type") === "candle" ? "candle" : "line"; }catch(e){}
+function typeSwitch(){
+  const box = $("#ctype"); if(!box) return; const ar = window.I18N && I18N.lang === "ar";
+  box.innerHTML = [["line", ar ? "خطي" : "Line"], ["candle", ar ? "شموع" : "Candles"]].map(x => `<button type="button" data-t="${x[0]}" class="${x[0] === pxType ? "on" : ""}">${x[1]}</button>`).join("");
+  box.querySelectorAll("button").forEach(b => b.onclick = () => { pxType = b.dataset.t; try{ localStorage.setItem("px-type", pxType); }catch(e){} drawPx(); });
+}
+function buckets(start){
+  const P = D.prices, n = P.d.length;
+  const week = d => { const x = new Date(d + "T00:00:00Z"); x.setUTCDate(x.getUTCDate() - x.getUTCDay()); return x.toISOString().slice(0, 10); };
+  const make = key => { const out = []; let cur = null;
+    for(let i = start; i < n; i++){ const k = key(P.d[i]), c = P.c[i], o = P.o[i] || c, h = Math.max(P.h[i] || c, o, c), l = Math.min(P.l[i] || c, o, c);
+      if(!cur || cur.k !== k){ cur = {k, o, h, l, c, d: P.d[i], first: P.d[i], i0: i, i1: i}; out.push(cur); }
+      else { cur.h = Math.max(cur.h, h); cur.l = Math.min(cur.l, l); cur.c = c; cur.d = P.d[i]; cur.i1 = i; } }
+    return out; };
+  let unit = "day", b = make(d => d);
+  if(b.length > 140){ unit = "week"; b = make(week); }
+  if(b.length > 140){ unit = "month"; b = make(d => d.slice(0, 7)); }
+  return {unit, b};
+}
+function drawCandles(start){
+  const P = D.prices, NM = newsMap(), ar = window.I18N && I18N.lang === "ar", {unit, b} = buckets(start);
+  const news = b.map(x => { const a = []; for(let i = x.i0; i <= x.i1; i++) if(NM.has(i)) a.push(...NM.get(i)); return a; });
+  const col = b.map(x => x.c >= x.o ? css("--pos") : css("--neg"));
+  const d50 = b.map(x => P.d50[x.i1]), d200 = b.map(x => P.d200[x.i1]);
+  const all = b.flatMap(x => [x.h, x.l]).concat(d50, d200).filter(v => v != null), lo = Math.min(...all), hi = Math.max(...all), pad = (hi - lo) * 0.06 || 1;
+  const U = {day: ar ? "يومية" : "Daily", week: ar ? "أسبوعية" : "Weekly", month: ar ? "شهرية" : "Monthly"}[unit];
+  const when = x => unit === "day" ? dfmt(x.d) : unit === "week" ? dfmt(x.first) + " – " + dfmt(x.d) : x.d.slice(0, 7);
+  mk("cPx", {type: "bar", data: {labels: b.map(x => x.d), datasets: [
+    {label: "wick", data: b.map(x => [x.l, x.h]), backgroundColor: col, barThickness: b.length > 90 ? 1 : 1.5, grouped: false, order: 4},
+    {label: U + (ar ? " (شموع)" : " candles"), data: b.map(x => { const m = Math.max((hi - lo) * 0.003, 0.01); return Math.abs(x.c - x.o) < m ? [x.o - m / 2, x.o + m / 2] : [x.o, x.c]; }), backgroundColor: col, grouped: false, barPercentage: 0.9, categoryPercentage: 0.85, maxBarThickness: 16, order: 3},
+    {type: "line", label: "50-day avg", data: d50, borderColor: css("--c3"), backgroundColor: css("--c3"), pointRadius: 0, borderWidth: 1.2, borderDash: [4, 3], order: 2},
+    {type: "line", label: "200-day avg", data: d200, borderColor: css("--c4"), backgroundColor: css("--c4"), pointRadius: 0, borderWidth: 1.2, borderDash: [4, 3], order: 1},
+    {type: "line", label: ar ? "الإعلانات" : "Announcements", data: b.map((x, i) => news[i].length ? x.h + pad * 0.45 : null), showLine: false, borderColor: css("--panel"), borderWidth: 1.5, backgroundColor: css("--accent"), pointStyle: "circle", pointRadius: news.map(a => a.length ? (b.length > 90 ? 3 : 4.5) : 0), pointHoverRadius: 7, order: 0}]},
+    options: baseOpts({
+      onClick: (ev, els, ch) => { let i = els && els.length ? els[0].index : null; if(i == null){ const hit = ch.getElementsAtEventForMode(ev.native || ev, "index", {intersect: false}, true)[0]; i = hit ? hit.index : null; } if(i != null) showNews(b[i].i1, b[i].d, news[i], when(b[i])); },
+      plugins: {legend: {...baseOpts().plugins.legend, labels: {...(baseOpts().plugins.legend.labels || {}), filter: it => it.text !== "wick"}},
+        tooltip: {filter: it => it.datasetIndex === 1, callbacks: {
+          title: its => its.length ? when(b[its[0].dataIndex + (its[0].chart.$off || 0)]) : "",
+          label: c => { const x = b[c.dataIndex + (c.chart.$off || 0)], f = v => v.toFixed(2); return [(ar ? "الافتتاح: " : "Open: ") + f(x.o), (ar ? "الأعلى: " : "High: ") + f(x.h), (ar ? "الأدنى: " : "Low: ") + f(x.l), (ar ? "الإغلاق: " : "Close: ") + f(x.c) + "  (" + (x.c >= x.o ? "+" : "") + ((x.c / x.o - 1) * 100).toFixed(2) + "%)"]; },
+          afterBody: its => { const a = its.length ? news[its[0].dataIndex + (its[0].chart.$off || 0)] : []; if(!a.length) return []; const out = [""];
+            a.slice(0, 2).forEach(n => { out.push("● " + kindLbl(n.k, ar) + " · " + dfmt(n.d)); wrapTxt(n.t, 62).slice(0, 3).forEach(x => out.push("   " + x)); });
+            if(a.length > 2) out.push("   +" + (a.length - 2) + (ar ? " أخرى" : " more"));
+            out.push("   " + (ar ? "انقر لرابط المصدر" : "Click for the source link")); return out; }}}},
+      scales: {x: {...baseOpts().scales.x, offset: true}, y: ax("y", "SAR", v => v, {min: Math.floor(lo - pad), max: Math.ceil(hi + pad), beginAtZero: false})}})});
 }
 function drawPx(){
   const P = D.prices, n = P.d.length, last = P.d[n - 1];
@@ -2046,6 +2152,8 @@ function drawPx(){
   const pts = lab.length > 400 ? 0 : 2;
   const NM = newsMap(), arL = window.I18N && I18N.lang === "ar", closes = sl(P.c);
   const nd = lab.map((d, i) => NM.has(start + i) ? closes[i] : null);
+  typeSwitch();
+  if(pxType === "candle") drawCandles(start); else
   mk("cPx", {type: "line", data: {labels: lab, datasets: [
     {label: "Close", data: closes, borderColor: css("--c1"), backgroundColor: css("--c1"), pointRadius: 0, borderWidth: 1.6, tension: 0},
     {label: "50-day avg", data: sl(P.d50), borderColor: css("--c3"), backgroundColor: css("--c3"), pointRadius: 0, borderWidth: 1.2, borderDash: [4, 3]},
@@ -2055,7 +2163,7 @@ function drawPx(){
       onClick: (ev, els, ch) => { let i = els && els.length ? els[0].index : null; if(i == null){ const hit = ch.getElementsAtEventForMode(ev.native || ev, "index", {intersect: false}, true)[0]; i = hit ? hit.index : null; } if(i != null) showNews(start + i, lab[i]); },
       plugins: {legend: baseOpts().plugins.legend, tooltip: {filter: it => it.datasetIndex !== 3, callbacks: {
         label: c => `${c.dataset.label}: ${c.raw == null ? "–" : c.raw.toFixed(1)}`,
-        afterBody: its => { const a = its.length ? NM.get(start + its[0].dataIndex) : null; if(!a) return []; const out = [""];
+        afterBody: its => { const a = its.length ? NM.get(start + its[0].dataIndex + (its[0].chart.$off || 0)) : null; if(!a) return []; const out = [""];
           a.slice(0, 2).forEach(n => { out.push("● " + kindLbl(n.k, arL) + " · " + dfmt(n.d)); wrapTxt(n.t, 62).slice(0, 3).forEach(x => out.push("   " + x)); });
           if(a.length > 2) out.push("   +" + (a.length - 2) + (arL ? " أخرى" : " more"));
           out.push("   " + (arL ? "انقر على اليوم لرابط المصدر" : "Click the day for the source link")); return out; }}}},
@@ -2248,10 +2356,10 @@ function renderAbout(){
 /* ================================================================== EXPANDABLE CHARTS */
 (function(){
   const m = document.createElement("div"); m.className = "cmdl"; m.id = "chartMdl";
-  m.innerHTML = '<div class="cbox"><div class="chead"><h3 id="cmT"></h3><div class="ctools" id="cmTools"></div><button class="cx" id="cmX" aria-label="Close">✕</button></div><div class="cbody"><canvas id="cmCanvas"></canvas></div><div class="cfoot" id="cmFoot"></div></div>';
+  m.innerHTML = '<div class="cbox"><div class="chead"><h3 id="cmT"></h3><div class="ctools" id="cmTools"></div><button class="cx" id="cmX" aria-label="Close">✕</button></div><div class="cbody"><canvas id="cmCanvas"></canvas></div><div class="newsPin" id="cmNews" hidden></div><div class="cfoot" id="cmFoot"></div></div>';
   document.body.appendChild(m);
   let big = null;
-  const close = () => { m.classList.remove("on"); if(big){ big.destroy(); big = null; } };
+  const close = () => { window.NEWSBOX = null; m.classList.remove("on"); if(big){ big.destroy(); big = null; } };
   window.closeChartModal = close;
   m.addEventListener("click", e => { if(e.target === m) close(); });
   document.getElementById("cmX").onclick = close;
@@ -2283,7 +2391,7 @@ function renderAbout(){
       ctx.save(); ctx.font = "700 11px Segoe UI, Tahoma, sans-serif"; ctx.textAlign = "center"; ctx.lineJoin = "round"; ctx.lineWidth = 4;
       const ink = css("--ink"), bg = css("--panel");
       chart.data.datasets.forEach((ds, i) => {
-        if(!chart.isDatasetVisible(i)) return; const meta = chart.getDatasetMeta(i), isLine = (ds.type || meta.type) === "line";
+        if(!chart.isDatasetVisible(i) || ds.showLine === false || ds.label === "wick") return; const meta = chart.getDatasetMeta(i), isLine = (ds.type || meta.type) === "line";
         meta.data.forEach((el, j) => {
           const v = ds.data[j]; if(v == null || isNaN(v)) return; let txt = null;
           if(tcb && tcb.label){ try{ const t = tcb.label.call({chart}, {chart, dataset: ds, datasetIndex: i, dataIndex: j, parsed: {x: j, y: v}, raw: v, formattedValue: String(v), element: el}); const a = Array.isArray(t) ? t[0] : t; if(a) txt = String(a).replace(/^[^:]*:\s*/, ""); }catch(e){} }
@@ -2295,6 +2403,9 @@ function renderAbout(){
       ctx.restore(); }};
     const cfg = {type: src.config.type, data: {labels: full.labels.slice(), datasets: src.config.data.datasets.map((d, i) => Object.assign({}, d, {data: full.sets[i].slice()}))},
                  options: Object.assign({}, src.config.options, {maintainAspectRatio: false, responsive: true, animation: {duration: 350, onComplete: () => { if(big && !big.$vlOK){ big.$vlOK = true; big.draw(); } }}}), plugins: [VL]};
+    const isPx = id === "cPx", cmNews = document.getElementById("cmNews");
+    window.NEWSBOX = isPx ? "#cmNews" : null; cmNews.hidden = !isPx; if(isPx) pinHint();
+    if(isPx){ const orig = src.config.options.onClick; cfg.options.onClick = (ev, els, ch) => { let i = els && els.length ? els[0].index : null; if(i == null){ const hit = ch.getElementsAtEventForMode(ev.native || ev, "index", {intersect: false}, true)[0]; i = hit ? hit.index : null; } if(i != null && orig) orig(ev, [{index: i + (ch.$off || 0)}], ch); }; }
     m.classList.add("on");
     if(big) big.destroy();
     big = new Chart(document.getElementById("cmCanvas"), cfg);
@@ -2306,17 +2417,18 @@ function renderAbout(){
         b.onclick = () => {
           tools.querySelectorAll(".cb.rg").forEach(x => x.classList.remove("on")); b.classList.add("on");
           big.data.labels = k ? full.labels.slice(-k) : full.labels.slice();
-          big.data.datasets.forEach((d, j) => { d.data = k ? full.sets[j].slice(-k) : full.sets[j].slice(); }); big.$vlOK = false; big.update();
+          big.$off = k ? Math.max(0, full.labels.length - k) : 0;
+          big.data.datasets.forEach((d, j) => { d.data = k ? full.sets[j].slice(-k) : full.sets[j].slice(); ["backgroundColor", "pointRadius"].forEach(p => { const all = src.config.data.datasets[j][p]; if(Array.isArray(all)) d[p] = k ? all.slice(-k) : all.slice(); }); }); big.$vlOK = false; big.update();
         };
         b.classList.add("rg"); tools.appendChild(b);
       });
       const sp = document.createElement("span"); sp.className = "sep"; tools.appendChild(sp);
     }
     big.data.datasets.forEach((d, i) => {
-      if(!d.label) return;
-      const col = typeof d.borderColor === "string" ? d.borderColor : (typeof d.backgroundColor === "string" ? d.backgroundColor : "#8696BC");
+      if(!d.label || d.label === "wick") return;
+      const col = d.showLine === false ? d.backgroundColor : typeof d.borderColor === "string" ? d.borderColor : (typeof d.backgroundColor === "string" ? d.backgroundColor : "#8696BC");
       const b = document.createElement("button"); b.className = "cb sc"; b.style.setProperty("--c", col); b.innerHTML = `<i></i>${d.label}`;
-      b.onclick = () => { const vis = big.isDatasetVisible(i); big.setDatasetVisibility(i, !vis); b.classList.toggle("off", vis); big.$vlOK = false; big.update(); };
+      b.onclick = () => { const vis = big.isDatasetVisible(i); big.setDatasetVisibility(i, !vis); if(i === 1 && big.data.datasets[0].label === "wick") big.setDatasetVisibility(0, !vis); b.classList.toggle("off", vis); big.$vlOK = false; big.update(); };
       tools.appendChild(b);
     });
     const vb = document.createElement("button"); vb.className = "cb on"; vb.textContent = T2("Show values", "إظهار القيم");
@@ -2363,6 +2475,12 @@ var RENDER_summary, RENDER_income, RENDER_cost, RENDER_bs, RENDER_div, RENDER_px
 const TIPS = {
  "TTM revenue":"Trailing-twelve-month revenue: the sum of the last four reported quarters. Smooths seasonality so growth is comparable year to year.",
  "TTM net profit":"Profit attributable to shareholders over the last four quarters, after zakat/tax. Indicates the current earnings run-rate.",
+ gp_q:"Revenue minus the direct cost of delivering services in the latest quarter. The % compares with the same quarter a year earlier.",
+ gm_q:"Gross profit ÷ revenue in the latest quarter: how much of each riyal of sales is left after direct costs. 'pts' = percentage-point change vs the same quarter a year earlier.",
+ gp_ttm:"Gross profit summed over the last four reported quarters; smooths seasonality.",
+ gm_ttm:"Trailing-twelve-month gross profit ÷ revenue. 'pts' compares with the previous twelve-month period.",
+ gp_ytd:"Gross profit for the fiscal year to date, with growth vs the same period last year and the year-to-date margin.",
+ gm_peak:"Highest quarterly gross margin in the last three years, next to the latest quarter, to show how far margin is from its best.",
  ytd_rev:"Revenue for the fiscal year to date. The % compares with the same period of the previous year (like-for-like year-to-date growth).",
  ytd_np:"Fiscal-year-to-date profit attributable to shareholders. One-off items can lift or depress it — see the Earnings quality insight.",
  q_opm:"Operating profit ÷ revenue in the latest quarter: how much of each riyal of sales remains after cost of sales and operating expenses, before financing and zakat.",
@@ -2600,16 +2718,16 @@ function renderInvestor(){
     ${banner}
     <div class="grid kpis">${tiles}</div>
     <div class="grid cols2" style="margin-top:16px">
-      ${icard("--pos", "trend", "What the numbers support", li(facts), ["reg|Source register", "regdiv|Dividend register", "profile|Al Moammar Information Systems profile"])}
-      ${icard("--warn", "alert", "Risks and watch items", li(watch), ["reg|Source register", "profile|Al Moammar Information Systems profile", "model|Method"])}
+      ${icard("--pos", "trend", "What the numbers support", li(facts), ["reg|Source register", "regdiv|Dividend register", "profile|Tadawul profile"])}
+      ${icard("--warn", "alert", "Risks and watch items", li(watch), ["reg|Source register", "profile|Tadawul profile", "model|Method"])}
     </div>
     <div class="grid cols2" style="margin-top:16px">
       ${icard("--c4", "scale", "Valuation context", `
         <p class="note">${T2(`Today's P/E on reported EPS is ${cur.toFixed(1)}x — at percentile ${Math.round(rank * 100)} (0 = cheapest, 100 = most expensive) of its own history (median ${med.toFixed(1)}x, range ${sorted[0].toFixed(0)}x–${sorted[sorted.length - 1].toFixed(0)}x). P/E ÷ Base FY${f2(F1)}E EPS growth (${pc(g1)}) = ${(cur / (g1 * 100)).toFixed(1)}.`,
           `مكرر الربحية الحالي على ربحية السهم المعلنة ${cur.toFixed(1)}x — عند الشريحة المئوية ${Math.round(rank * 100)} (0 = الأرخص، 100 = الأغلى) من تاريخه (الوسيط ${med.toFixed(1)}x، النطاق ${sorted[0].toFixed(0)}x–${sorted[sorted.length - 1].toFixed(0)}x). مكرر الربحية ÷ نمو ربحية السهم الأساسي FY${f2(F1)}E (${L(pc(g1))}) = ${(cur / (g1 * 100)).toFixed(1)}.`)}</p>
         <div class="tablewrap" style="border:0"><table class="t"><thead><tr><th>Scenario</th><th>FY${f2(F1)}E NP</th><th>FY${f2(F1)}E EPS</th><th>Fwd P/E now</th><th>Target P/E</th><th>Implied value</th><th>vs price</th></tr></thead><tbody>${rows}</tbody></table></div>
-        <p class="note" style="margin-top:8px">Scenario values are illustrative outputs of the Forecast tab's assumptions — not price targets.</p>`, ["model|Method", "profile|Al Moammar Information Systems profile"])}
-      ${icard("--c5", "flag", "What to watch next", li(nxt), ["reg|Source register", "profile|Al Moammar Information Systems profile"])}
+        <p class="note" style="margin-top:8px">Scenario values are illustrative outputs of the Forecast tab's assumptions — not price targets.</p>`, ["model|Method", "profile|Tadawul profile"])}
+      ${icard("--c5", "flag", "What to watch next", li(nxt), ["reg|Source register", "profile|Tadawul profile"])}
     </div>
 `;
   applyTips(document);

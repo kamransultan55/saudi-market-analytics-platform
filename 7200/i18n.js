@@ -81,6 +81,7 @@ const AR = {
 /* ===== exact sources ===== */
 "Source:": "المصدر:",
 "Al Moammar Information Systems profile": "ملف Al Moammar Information Systems Co.",
+"Tadawul profile": "ملف الشركة في تداول",
 "Source register": "سجل المصادر",
 "Dividend register": "سجل التوزيعات",
 "Method": "المنهجية",
@@ -326,6 +327,10 @@ const AR = {
 "Q#–Q# (#M)": "من الربع {1} إلى الربع {2} ({3} أشهر)",
 "Q# (#M)": "الربع {1} ({2} أشهر)",
 "Revenue": "الإيرادات",
+"Final dividend": "توزيع نهائي",
+"Interim dividend": "توزيع مرحلي",
+"Price up": "ارتفاع السعر",
+"Price down": "انخفاض السعر",
 "Gross profit": "إجمالي الربح",
 "Operating profit": "الربح التشغيلي",
 "Net profit": "صافي الربح",

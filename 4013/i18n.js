@@ -11,9 +11,9 @@ const AR = {
 "Saudi Market": "السوق السعودي",
 "Financial Analytics Platform": "منصة التحليلات المالية",
 "Saudi Market Financial Analytics Platform": "منصة التحليلات المالية للسوق السعودي",
-"Elm Financial Analytics": "تحليلات علم المالية",
+"Dr. Sulaiman Al Habib Medical Services Financial Analytics": "تحليلات Dr. Sulaiman Al Habib Medical Services Group المالية",
 "Tadawul: # · Independent analysis of public disclosures": "تداول: {1} · تحليل مستقل للإفصاحات العامة",
-"Elm (#) – Financial Analytics": "علم ({1}) – التحليلات المالية",
+"Dr. Sulaiman Al Habib Medical Services (#) – Financial Analytics": "Dr. Sulaiman Al Habib Medical Services Group ({1}) – التحليلات المالية",
 "Main Market · Software & Services · ISIN SA#GG#GHH# · FY ends # Dec": "السوق الرئيسية · التطبيقات وخدمات التقنية · الرمز الدولي SA{1}GG{2}GHH{3} · نهاية السنة المالية {4} ديسمبر",
 "Saudi Exchange (Tadawul) - Main Market · Software & Services · ISIN SA#GG#GHH# · FY ends # Dec": "السوق المالية السعودية (تداول) - السوق الرئيسية · التطبيقات وخدمات التقنية · الرمز الدولي SA{1}GG{2}GHH{3} · نهاية السنة المالية {4} ديسمبر",
 "SAR": "ر.س",
@@ -38,7 +38,7 @@ const AR = {
 "This dashboard is built": "تم إعداد هذه اللوحة",
 "solely on public information": "اعتماداً على معلومات عامة فقط",
 "published on the Saudi Exchange (Tadawul) — company profile, issuer announcements, dividends calendar and historical prices.": "منشورة على موقع السوق المالية السعودية (تداول) — ملف الشركة وإعلانات المصدر وتقويم توزيعات الأرباح والأسعار التاريخية.",
-"No confidential, internal or non-public Elm data has been used.": "لم يتم استخدام أي بيانات سرية أو داخلية أو غير معلنة لشركة علم.",
+"No confidential, internal or non-public Dr. Sulaiman Al Habib Medical Services data has been used.": "لم يتم استخدام أي بيانات سرية أو داخلية أو غير معلنة لشركة Dr. Sulaiman Al Habib Medical Services Group.",
 "Figures are not audited statements, forecasts are illustrative model outputs, and nothing here is company guidance or investment advice.": "الأرقام ليست قوائم مالية مدققة، والتوقعات مخرجات نموذج توضيحية، ولا يمثل أي مما هنا توجيهاً من الشركة أو نصيحة استثمارية.",
 "Hide ✕": "إخفاء ✕",
 "Show / hide the public-data disclaimer": "إظهار / إخفاء إخلاء المسؤولية الخاص بالبيانات العامة",
@@ -47,7 +47,7 @@ const AR = {
 "Hide (reopen from the Disclaimer button in the header)": "إخفاء (يمكن إعادة فتحه من زر إخلاء المسؤولية في الأعلى)",
 "Public-information disclaimer:": "إخلاء مسؤولية المعلومات العامة:",
 "built only from information publicly available on Saudi Exchange (Tadawul); no confidential or internal data used. · Built from Saudi Exchange public disclosures · generated": "أُعدّت فقط من معلومات متاحة للعموم على موقع السوق المالية السعودية (تداول)؛ ولم تُستخدم أي بيانات سرية أو داخلية. · مبنية على إفصاحات السوق المالية السعودية العامة · تاريخ الإنشاء",
-"· Elm Co. #": "· شركة علم {1}",
+"· Dr. Sulaiman Al Habib Medical Services Co. #": "· شركة Dr. Sulaiman Al Habib Medical Services Group {1}",
 
 /* ===== sources & credit ===== */
 "Sources:": "المصادر:",
@@ -62,7 +62,7 @@ const AR = {
 "Open the official source on the Saudi Exchange (Tadawul) in a new tab": "فتح المصدر الرسمي على موقع السوق المالية السعودية (تداول) في تبويب جديد",
 "Open the methodology and assumptions": "فتح المنهجية والافتراضات",
 "Source register — results announcements": "سجل المصادر — إعلانات النتائج",
-"Every quarterly and annual figure in this dashboard traces to one of these Saudi Exchange (Tadawul) announcements, and each link opens that exact Elm announcement. Q# figures are the annual release less nine months. Elm later restated some comparatives (for example gross profit), so the dashboard follows the latest comparatives; an original release can show slightly different prior-period figures.": "كل رقم ربعي أو سنوي في هذه اللوحة مصدره أحد إعلانات السوق المالية السعودية (تداول) التالية، ويفتح كل رابط إعلان علم المحدد. وأرقام الربع {1} هي الإعلان السنوي مطروحاً منه تسعة أشهر. وقد أعادت علم عرض بعض المقارنات لاحقاً (مثل إجمالي الربح)، لذا تتبع اللوحة أحدث المقارنات؛ وقد تُظهر الإصدارات الأصلية أرقام فترات سابقة مختلفة قليلاً.",
+"Every quarterly and annual figure in this dashboard traces to one of these Saudi Exchange (Tadawul) announcements, and each link opens that exact Dr. Sulaiman Al Habib Medical Services announcement. Q# figures are the annual release less nine months. Dr. Sulaiman Al Habib Medical Services later restated some comparatives (for example gross profit), so the dashboard follows the latest comparatives; an original release can show slightly different prior-period figures.": "كل رقم ربعي أو سنوي في هذه اللوحة مصدره أحد إعلانات السوق المالية السعودية (تداول) التالية، ويفتح كل رابط إعلان Dr. Sulaiman Al Habib Medical Services Group المحدد. وأرقام الربع {1} هي الإعلان السنوي مطروحاً منه تسعة أشهر. وقد أعادت Dr. Sulaiman Al Habib Medical Services Group عرض بعض المقارنات لاحقاً (مثل إجمالي الربح)، لذا تتبع اللوحة أحدث المقارنات؛ وقد تُظهر الإصدارات الأصلية أرقام فترات سابقة مختلفة قليلاً.",
 "Release date": "تاريخ النشر",
 "Tadawul announcement": "إعلان تداول",
 "Arabic version": "النسخة العربية",
@@ -80,16 +80,17 @@ const AR = {
 "symbol guidelines ↗": "دليله الإرشادي ↗",
 /* ===== exact sources ===== */
 "Source:": "المصدر:",
-"Elm profile": "ملف علم",
+"Dr. Sulaiman Al Habib Medical Services profile": "ملف Dr. Sulaiman Al Habib Medical Services Group",
+"Tadawul profile": "ملف الشركة في تداول",
 "Source register": "سجل المصادر",
 "Dividend register": "سجل التوزيعات",
 "Method": "المنهجية",
-"Each link opens the exact Elm announcement or Elm's own page on Tadawul.": "يفتح كل رابط إعلان علم المحدد أو صفحة شركة علم على تداول.",
-"Daily prices: Tadawul > Historical Reports (select Main Market > Elm #).": "الأسعار اليومية: تداول > التقارير التاريخية (اختر السوق الرئيسية > علم {1}).",
+"Each link opens the exact Dr. Sulaiman Al Habib Medical Services announcement or Dr. Sulaiman Al Habib Medical Services's own page on Tadawul.": "يفتح كل رابط إعلان Dr. Sulaiman Al Habib Medical Services Group المحدد أو صفحة شركة Dr. Sulaiman Al Habib Medical Services Group على تداول.",
+"Daily prices: Tadawul > Historical Reports (select Main Market > Dr. Sulaiman Al Habib Medical Services #).": "الأسعار اليومية: تداول > التقارير التاريخية (اختر السوق الرئيسية > Dr. Sulaiman Al Habib Medical Services Group {1}).",
 "Dividend register — dividend announcements": "سجل التوزيعات — إعلانات توزيع الأرباح",
-"One announcement per dividend declaration; each link opens that exact Elm dividend announcement on Tadawul.": "إعلان واحد لكل توزيع؛ ويفتح كل رابط إعلان توزيع الأرباح المحدد لشركة علم على تداول.",
-"Open this exact Elm announcement on the Saudi Exchange (Tadawul) in a new tab": "فتح إعلان علم المحدد على موقع السوق المالية السعودية (تداول) في تبويب جديد",
-"Open Elm's company page on the Saudi Exchange (Tadawul) in a new tab": "فتح صفحة شركة علم على موقع السوق المالية السعودية (تداول) في تبويب جديد",
+"One announcement per dividend declaration; each link opens that exact Dr. Sulaiman Al Habib Medical Services dividend announcement on Tadawul.": "إعلان واحد لكل توزيع؛ ويفتح كل رابط إعلان توزيع الأرباح المحدد لشركة Dr. Sulaiman Al Habib Medical Services Group على تداول.",
+"Open this exact Dr. Sulaiman Al Habib Medical Services announcement on the Saudi Exchange (Tadawul) in a new tab": "فتح إعلان Dr. Sulaiman Al Habib Medical Services Group المحدد على موقع السوق المالية السعودية (تداول) في تبويب جديد",
+"Open Dr. Sulaiman Al Habib Medical Services's company page on the Saudi Exchange (Tadawul) in a new tab": "فتح صفحة شركة Dr. Sulaiman Al Habib Medical Services Group على موقع السوق المالية السعودية (تداول) في تبويب جديد",
 "Open the source register and methodology in this dashboard": "فتح سجل المصادر والمنهجية في هذه اللوحة",
 /* ===== dynamic periods ===== */
 "FY# revenue": "إيرادات FY{1}",
@@ -113,11 +114,11 @@ const AR = {
 ", market snapshot as of the latest close. Amounts in SAR millions unless stated. TTM = trailing twelve months.": "، ولقطة السوق عند آخر إغلاق. المبالغ بملايين الريالات ما لم يُذكر خلاف ذلك. آخر 12 شهراً = الأشهر الاثنا عشر الأخيرة.",
 "All # cash-dividend declarations since listing (Feb #). DPS in SAR per share. Fiscal-year DPS = interim + final attributable to that year.": "جميع إعلانات التوزيعات النقدية البالغ عددها {1} منذ الإدراج (فبراير {2}). الربح الموزع للسهم بالريال. والربح الموزع للسنة المالية = المرحلي + النهائي العائد لتلك السنة.",
 "Saudi Exchange (Tadawul) — company profile, issuer results announcements, dividends calendar and historical prices for symbol #, retrieved #-#-#.": "السوق المالية السعودية (تداول) — ملف الشركة وإعلانات نتائج المصدر وتقويم توزيعات الأرباح والأسعار التاريخية للرمز {1}، تم الاسترجاع في {2}-{3}-{4}.",
-"Elm re-presents some comparatives (for example gross profit) in later releases; figures here follow the latest comparatives.": "تعيد علم عرض بعض المقارنات (مثل إجمالي الربح) في إصدارات لاحقة؛ وتتبع الأرقام هنا أحدث المقارنات.",
+"Dr. Sulaiman Al Habib Medical Services re-presents some comparatives (for example gross profit) in later releases; figures here follow the latest comparatives.": "تعيد Dr. Sulaiman Al Habib Medical Services Group عرض بعض المقارنات (مثل إجمالي الربح) في إصدارات لاحقة؛ وتتبع الأرقام هنا أحدث المقارنات.",
 "Management commentary": "تعليق الإدارة",
 "Open the announcement": "فتح الإعلان",
-"Published by Elm on Tadawul with the results announcement of #-#-# — shown as released (English).": "نشرته علم على تداول مع إعلان النتائج بتاريخ {1}-{2}-{3} — معروض كما صدر (بالإنجليزية).",
-"Published by Elm on Tadawul with the results announcement of #-#-# — shown as released (Arabic).": "نشرته علم على تداول مع إعلان النتائج بتاريخ {1}-{2}-{3} — معروض كما صدر (بالعربية).",
+"Published by Dr. Sulaiman Al Habib Medical Services on Tadawul with the results announcement of #-#-# — shown as released (English).": "نشرته Dr. Sulaiman Al Habib Medical Services Group على تداول مع إعلان النتائج بتاريخ {1}-{2}-{3} — معروض كما صدر (بالإنجليزية).",
+"Published by Dr. Sulaiman Al Habib Medical Services on Tadawul with the results announcement of #-#-# — shown as released (Arabic).": "نشرته Dr. Sulaiman Al Habib Medical Services Group على تداول مع إعلان النتائج بتاريخ {1}-{2}-{3} — معروض كما صدر (بالعربية).",
 "No management commentary found in the latest data pull.": "لم يتم العثور على تعليق للإدارة في أحدث بيانات مسحوبة.",
 /* ===== insight tags ===== */
 "Growth · Positive": "النمو · إيجابي",
@@ -230,7 +231,7 @@ const AR = {
 
 /* ===== investor analysis ===== */
 "AI-assisted · not official advice.": "بمساعدة الذكاء الاصطناعي · ليست نصيحة رسمية.",
-"A neutral read of the public numbers for investors — strengths, risks, valuation context and what to watch. Not an Elm communication and not investment advice.": "قراءة محايدة للأرقام العامة للمستثمرين — نقاط القوة والمخاطر وسياق التقييم وما ينبغي متابعته. ليست بياناً صادراً عن علم وليست نصيحة استثمارية.",
+"A neutral read of the public numbers for investors — strengths, risks, valuation context and what to watch. Not an Dr. Sulaiman Al Habib Medical Services communication and not investment advice.": "قراءة محايدة للأرقام العامة للمستثمرين — نقاط القوة والمخاطر وسياق التقييم وما ينبغي متابعته. ليست بياناً صادراً عن Dr. Sulaiman Al Habib Medical Services Group وليست نصيحة استثمارية.",
 "Revenue CAGR FY#–#": "معدل نمو الإيرادات السنوي المركب FY{1}–{2}",
 "SAR #bn → #bn": "{1} مليار ← {2} مليار ر.س",
 "Net profit CAGR FY#–#": "معدل نمو صافي الربح السنوي المركب FY{1}–{2}",
@@ -299,8 +300,8 @@ const AR = {
 "using public Saudi Exchange (Tadawul) data and the model assumptions in this dashboard.": "اعتماداً على بيانات السوق المالية السعودية (تداول) العامة وافتراضات النموذج في هذه اللوحة.",
 "It is a point-in-time view and is expected to change from time to time": "وهو تقييم في لحظة زمنية محددة ومن المتوقع أن يتغير من وقت لآخر",
 ", depending on new research, company disclosures and market conditions. It is": "، تبعاً للأبحاث الجديدة وإفصاحات الشركة وظروف السوق. وهو",
-"not an official Elm communication, not investment, legal or tax advice, and not a recommendation to buy, sell or hold any security.": "ليس بياناً رسمياً صادراً عن علم، وليس نصيحة استثمارية أو قانونية أو ضريبية، وليس توصية بشراء أو بيع أو الاحتفاظ بأي ورقة مالية.",
-"It may contain errors or omissions; verify against Elm's official filings and consult a licensed adviser before making decisions.": "قد يحتوي على أخطاء أو سهو؛ يُرجى التحقق من إفصاحات علم الرسمية واستشارة مستشار مرخص قبل اتخاذ القرارات.",
+"not an official Dr. Sulaiman Al Habib Medical Services communication, not investment, legal or tax advice, and not a recommendation to buy, sell or hold any security.": "ليس بياناً رسمياً صادراً عن Dr. Sulaiman Al Habib Medical Services Group، وليس نصيحة استثمارية أو قانونية أو ضريبية، وليس توصية بشراء أو بيع أو الاحتفاظ بأي ورقة مالية.",
+"It may contain errors or omissions; verify against Dr. Sulaiman Al Habib Medical Services's official filings and consult a licensed adviser before making decisions.": "قد يحتوي على أخطاء أو سهو؛ يُرجى التحقق من إفصاحات Dr. Sulaiman Al Habib Medical Services Group الرسمية واستشارة مستشار مرخص قبل اتخاذ القرارات.",
 
 /* ===== income statement ===== */
 "Income statement & growth": "قائمة الدخل والنمو",
@@ -326,6 +327,10 @@ const AR = {
 "Q#–Q# (#M)": "من الربع {1} إلى الربع {2} ({3} أشهر)",
 "Q# (#M)": "الربع {1} ({2} أشهر)",
 "Revenue": "الإيرادات",
+"Final dividend": "توزيع نهائي",
+"Interim dividend": "توزيع مرحلي",
+"Price up": "ارتفاع السعر",
+"Price down": "انخفاض السعر",
 "Gross profit": "إجمالي الربح",
 "Operating profit": "الربح التشغيلي",
 "Net profit": "صافي الربح",
@@ -349,7 +354,7 @@ const AR = {
 
 /* ===== margins & costs ===== */
 "Margins, cost structure & revenue mix": "الهوامش وهيكل التكاليف وتنوع الإيرادات",
-"Operating expenses are derived as gross profit minus operating profit. EBITDA is as disclosed by Elm (available from FY# annually and Q# # quarterly).": "تُحتسب المصروفات التشغيلية بطرح الربح التشغيلي من إجمالي الربح. والأرباح قبل الفوائد والضرائب والإهلاك كما أفصحت عنها علم (متاحة سنوياً من FY{1} وربعياً من Q{2} {3}).",
+"Operating expenses are derived as gross profit minus operating profit. EBITDA is as disclosed by Dr. Sulaiman Al Habib Medical Services (available from FY# annually and Q# # quarterly).": "تُحتسب المصروفات التشغيلية بطرح الربح التشغيلي من إجمالي الربح. والأرباح قبل الفوائد والضرائب والإهلاك كما أفصحت عنها Dr. Sulaiman Al Habib Medical Services Group (متاحة سنوياً من FY{1} وربعياً من Q{2} {3}).",
 "Margin trends": "اتجاهات الهوامش",
 "% of revenue, quarterly": "% من الإيرادات، ربع سنوي",
 "Gross profit vs operating expenses": "إجمالي الربح مقابل المصروفات التشغيلية",
@@ -466,7 +471,7 @@ const AR = {
 /* ===== forecast ===== */
 "Forecast & scenario lab": "مختبر التوقعات والسيناريوهات",
 "Predictive": "تنبؤي",
-"Driver-based quarterly model through Q# #: revenue = same quarter last year × (# + growth); margins use annual targets plus Elm's own quarterly seasonality; zakat applied on pre-tax profit; DPS from payout ratio; implied price from next-#-month EPS × P/E. Move the sliders or pick a scenario — everything recalculates instantly.": "نموذج ربع سنوي قائم على المحركات حتى Q{1} {2}: الإيرادات = نفس الربع من العام السابق × ({3} + النمو)؛ وتستخدم الهوامش مستهدفات سنوية مع موسمية علم الربعية؛ وتُحتسب الزكاة على الربح قبل الزكاة؛ والربح الموزع من نسبة التوزيع؛ والسعر الضمني من ربحية السهم للأشهر الـ{4} القادمة × مكرر الربحية. حرّك المؤشرات أو اختر سيناريو — ويُعاد الحساب فوراً.",
+"Driver-based quarterly model through Q# #: revenue = same quarter last year × (# + growth); margins use annual targets plus Dr. Sulaiman Al Habib Medical Services's own quarterly seasonality; zakat applied on pre-tax profit; DPS from payout ratio; implied price from next-#-month EPS × P/E. Move the sliders or pick a scenario — everything recalculates instantly.": "نموذج ربع سنوي قائم على المحركات حتى Q{1} {2}: الإيرادات = نفس الربع من العام السابق × ({3} + النمو)؛ وتستخدم الهوامش مستهدفات سنوية مع موسمية Dr. Sulaiman Al Habib Medical Services Group الربعية؛ وتُحتسب الزكاة على الربح قبل الزكاة؛ والربح الموزع من نسبة التوزيع؛ والسعر الضمني من ربحية السهم للأشهر الـ{4} القادمة × مكرر الربحية. حرّك المؤشرات أو اختر سيناريو — ويُعاد الحساب فوراً.",
 "Assumptions": "الافتراضات",
 "Reset to scenario": "إعادة الضبط إلى السيناريو",
 "Target seek": "البحث عن المستهدف",
@@ -511,7 +516,7 @@ const AR = {
 "Model accuracy (back-test)": "دقة النموذج (اختبار رجعي)",
 "Quarterly forecast detail": "تفاصيل التوقعات الربعية",
 "Important:": "هام:",
-"forecasts are model outputs driven by the assumptions shown, not company guidance and not investment advice. No public quantitative guidance from Elm is used in the sources. The implied price is a simple P/E-based illustration and should be read alongside market conditions and the company's own plans. Use this tool to test sensitivities and stress cases with the planning team.": "التوقعات مخرجات نموذج مبنية على الافتراضات المعروضة، وليست توجيهاً من الشركة ولا نصيحة استثمارية. ولا تُستخدم أي توجيهات كمية معلنة من علم في المصادر. والسعر الضمني توضيح بسيط قائم على مكرر الربحية ويجب قراءته مع ظروف السوق وخطط الشركة. استخدم هذه الأداة لاختبار الحساسيات وسيناريوهات الضغط مع فريق التخطيط.",
+"forecasts are model outputs driven by the assumptions shown, not company guidance and not investment advice. No public quantitative guidance from Dr. Sulaiman Al Habib Medical Services is used in the sources. The implied price is a simple P/E-based illustration and should be read alongside market conditions and the company's own plans. Use this tool to test sensitivities and stress cases with the planning team.": "التوقعات مخرجات نموذج مبنية على الافتراضات المعروضة، وليست توجيهاً من الشركة ولا نصيحة استثمارية. ولا تُستخدم أي توجيهات كمية معلنة من Dr. Sulaiman Al Habib Medical Services Group في المصادر. والسعر الضمني توضيح بسيط قائم على مكرر الربحية ويجب قراءته مع ظروف السوق وخطط الشركة. استخدم هذه الأداة لاختبار الحساسيات وسيناريوهات الضغط مع فريق التخطيط.",
 "Fiscal year ": "السنة المالية",
 "FY#A": "FY{1}A",
 "Actual": "فعلي",
@@ -539,7 +544,7 @@ const AR = {
 "Excel workbook (formulas + scenario model) and Tableau-ready CSV files": "ملف إكسل (معادلات + نموذج السيناريوهات) وملفات CSV جاهزة لـ Tableau",
 "Methodology & data notes": "المنهجية وملاحظات البيانات",
 "Public information only:": "معلومات عامة فقط:",
-"no confidential or internal Elm data is used anywhere in this dashboard.": "لا تُستخدم أي بيانات سرية أو داخلية لشركة علم في أي موضع من هذه اللوحة.",
+"no confidential or internal Dr. Sulaiman Al Habib Medical Services data is used anywhere in this dashboard.": "لا تُستخدم أي بيانات سرية أو داخلية لشركة Dr. Sulaiman Al Habib Medical Services Group في أي موضع من هذه اللوحة.",
 "Source:": "المصدر:",
 "Saudi Exchange (Tadawul) — company profile, issuer results announcements, dividends calendar and historical prices for symbol #, retrieved # Nov #.": "السوق المالية السعودية (تداول) — ملف الشركة وإعلانات نتائج المصدر وتقويم توزيعات الأرباح والأسعار التاريخية للرمز {1}، تم الاسترجاع في {2} نوفمبر {3}.",
 "Quarterly series:": "السلسلة الربعية:",
@@ -586,7 +591,7 @@ const AR_TIPS = {
  "Equity / leverage":"حقوق المساهمين في أحدث تاريخ للمركز المالي. الرافعة = إجمالي المطلوبات ÷ حقوق المساهمين؛ وانخفاضها يعني اعتماداً أقل على مصادر التمويل الأخرى.",
  cf_ytd:"النقد المتولد من العمليات منذ بداية السنة المالية. النسبة هي النمو مقابل الفترة نفسها من العام الماضي؛ و«من صافي الربح» تبين تحويل الربح إلى نقد.",
  "Share price":"آخر سعر إغلاق في تداول (ر.س). منذ بداية العام = التغير منذ آخر إغلاق للسنة السابقة؛ والرقم الثاني الفارق عن أعلى مستوى في 52 أسبوعاً.",
- "P/E (TTM) · Market cap":"القيمة السوقية (السعر × 80 مليون سهم مصدر) ÷ صافي ربح آخر 12 شهراً، كما تحتسب السوق مكرر الربحية. العائد = التوزيعات خلال آخر 12 شهراً ÷ السعر.",
+ "P/E (TTM) · Market cap":"القيمة السوقية (السعر × 350 مليون سهم مصدر) ÷ صافي ربح آخر 12 شهراً، كما تحتسب السوق مكرر الربحية. العائد = التوزيعات خلال آخر 12 شهراً ÷ السعر.",
  dps_last:"الربح الموزع للسهم عن آخر سنة مالية كاملة (المرحلي + النهائي). نسبة التوزيع = الربح الموزع ÷ ربحية السهم، أي حصة الأرباح الموزعة.",
  dps_cagr:"معدل النمو السنوي المركب للربح الموزع للسهم بين أول وآخر سنة مالية كاملة معروضة.",
  "Latest declaration":"أحدث توزيع معلن وتغيره مقابل التوزيع السابق من النوع نفسه (مرحلي أو نهائي).",
@@ -598,7 +603,7 @@ const AR_TIPS = {
  "52-week range":"أدنى وأعلى سعر خلال 52 أسبوعاً؛ وتبين النسبة بُعد السعر الحالي عن الأعلى.",
  "Max drawdown (since listing)":"أكبر تراجع من القمة إلى القاع في سعر الإغلاق منذ الإدراج — أسوأ هبوط واجهه حملة الأسهم.",
  "Since listing":"إجمالي التغير في السعر منذ إغلاق أول يوم تداول، دون احتساب التوزيعات.",
- "P/E (TTM) · P/B":"مكرر الربحية = القيمة السوقية ÷ صافي ربح آخر 12 شهراً. مكرر القيمة الدفترية = القيمة السوقية ÷ حقوق المساهمين. كلاهما على 80 مليون سهم مصدر.",
+ "P/E (TTM) · P/B":"مكرر الربحية = القيمة السوقية ÷ صافي ربح آخر 12 شهراً. مكرر القيمة الدفترية = القيمة السوقية ÷ حقوق المساهمين. كلاهما على 350 مليون سهم مصدر.",
  "Avg. daily turnover (YTD)":"متوسط قيمة الأسهم المتداولة يومياً هذا العام — مؤشر على السيولة.",
  fc_np0:"تقدير النموذج للسنة المالية الحالية: الفعلي منذ بداية السنة مضافاً إليه توقع للأرباع المتبقية وفق الافتراضات على اليمين.",
  fc_rev1:"تقدير النموذج لإيرادات السنة المالية القادمة: كل ربع = نفس الربع من السنة السابقة × (1 + النمو).",
@@ -616,7 +621,7 @@ const AR_TIPS = {
 const AR_CTIPS = [
  ["Quarterly revenue","الإيرادات في كل ربع (أعمدة) مع النمو مقابل الربع نفسه من العام السابق (خط). يُحتسب الربع الرابع بطرح التسعة أشهر من السنة كاملة."],
  ["Quarterly net profit","الربح العائد للمساهمين في كل ربع وهامش الربح الصافي (الربح ÷ الإيرادات)."],
- ["Annual revenue, EBITDA","إجماليات السنة المالية. والأرباح قبل الفوائد والضرائب والإهلاك كما أفصحت عنها علم (حيثما أُفصح عنها)."],
+ ["Annual revenue, EBITDA","إجماليات السنة المالية. والأرباح قبل الفوائد والضرائب والإهلاك كما أفصحت عنها Dr. Sulaiman Al Habib Medical Services Group (حيثما أُفصح عنها)."],
  ["Trailing-12-month","صافي الربح وربحية السهم لأربعة أرباع متحركة: اتجاه الأرباح الأساسي دون موسمية."],
  ["Revenue, gross, operating","الإيرادات وإجمالي الربح والربح التشغيلي وصافي الربح جنباً إلى جنب."],
  ["Quarterly revenue, gross","الإيرادات وإجمالي الربح والربح التشغيلي وصافي الربح جنباً إلى جنب."],
@@ -762,7 +767,7 @@ function setDocLang(l){
   LANG = l;
   document.documentElement.lang = l; document.documentElement.dir = l === "ar" ? "rtl" : "ltr";
   if(!document.documentElement.dataset.enTitle) document.documentElement.dataset.enTitle = document.title;
-  document.title = l === "ar" ? (trStr("Elm (7203) – Financial Analytics") || document.title) : document.documentElement.dataset.enTitle;
+  document.title = l === "ar" ? (trStr("Dr. Sulaiman Al Habib Medical Services (4013) – Financial Analytics") || document.title) : document.documentElement.dataset.enTitle;
 }
 window.I18N = {riyal, riyalC, T, trCh, trCat, tipFor, ctipFor, apply, setDocLang, get lang(){ return LANG; }};
 })();
